@@ -92,3 +92,7 @@ PERF01–07均未完整验收：PERF01有单次启动诊断，PERF06有缓存条
 
 ## 6. 维护
 每项实际验证变化同步本页、[项目状态](../PROJECT_STATUS.md)、[路线图](../ROADMAP.md)及实际报告（含任务/测试ID、commit、环境、方法、预期/实际、日志、失败/未测及用户批准范围）。原始报告不覆盖。B01-08仅建立证据矩阵，不新增测试实现、不更改T要求、阶段门禁或产品设计；B04补充技术契约时保持编号，实际正式测试依D17实施。
+
+
+## B02-03 生成契约证据补记（2026-12-01）
+[D05世界生成执行契约](../design/WORLD_GENERATION.md)细化WORLD01–06与T02–05/T13/T15/T16/T20/T21/T29的生成身份、边界、AOI及恢复核查。原T01–29验收及状态不改。[CI 46591076477 / job 142448769870](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46591076477/job/142448769870)（0116c28）12/12原生测试通过、0失败，构建及单页素材浏览器回归成功；77ms栅格、673ms启动、29.8626FPS/p95 33.4ms短时headless。独立JavaScript复算仅核16个边界坐标、Seed哈希及候选尺度；具体碰撞样例与计算见[OPEN_WORLD_01](../validation/OPEN_WORLD_01.md)。无真实外部快照、双端golden、正式Region水系、权威AOI/SQLite/CLI或真机实测；不扩大通过范围。

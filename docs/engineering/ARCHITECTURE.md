@@ -14,3 +14,6 @@ CommandEnvelope {protocolVersion,worldEpoch,controllerEpoch,commandId,seq,kind,a
 ## 网络与控制
 HTTP认证、游客、恢复、导出；同源cookie/CSRF/Origin，短时一次性WS连接凭证。AI经相同协议，SDK和本地MCP stdio，不依赖注入浏览器，不在站点运行模型。唯一controllerEpoch、显式授权、可撤销，人类夺回先撤销AI旧队列；已提交操作不回滚。D24/D27详细约束。所有请求schema/大小/频率验证。SQLite故障停止持久写，不谎报保存；重连取最新状态，客户端缓存不回滚世界。
 验收ARCH01纯规则、ARCH02唯一世界/epoch、ARCH03权威时钟/并发、ARCH04AOI隐私、ARCH05图形/模型客户端、ARCH06人类AI同规则、ARCH07持久故障恢复。
+
+## B02-03 生成身份与区块生命周期接口
+[D05世界生成执行契约](../design/WORLD_GENERATION.md)细化F的完整生成输入、Region/Chunk不可变Base、独立权威Delta、AOI加载/活跃引用和请求代次、碰撞就绪及释放条件。若正式采用外部数据，F的兼容身份包含固定快照和映射版本，不能在tick访问外网或从错误版本复建；客户端Worker按epoch/生成身份/请求代次校验，Delta另核revision。生成身份不替代worldId/epoch，服务端唯一权威不变。D12预算保持，正式协议及具体缓存实现留B04/G3；当前仍无正式服务端，未实现上述状态机。

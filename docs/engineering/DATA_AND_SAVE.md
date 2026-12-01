@@ -24,3 +24,6 @@ WAL、foreign_keys ON、synchronous FULL初值；单writer dispatcher预检权�
 ## 备份与故障
 SQLite在线备份API或停止写入后可靠备份，禁止运行时只cp主db忽略WAL；每日异盘备份，保留7日+4周初值；迁移/换代前强制备份、校验完整性与hash、记录worldId/epoch/版本。备份含认证数据，限制访问加密保存。灾备RPO24h/RTO30min为目标；正常进程崩溃已ACK持久操作不丢（非硬件绝对保证）。磁盘满/事务失败停写维护；恢复验证后重开、撤销旧连接/控制凭证，禁止客户端缓存补权威。迁移在副本测试，失败保留原库。
 SAVE01跨设备/重启、SAVE02并发与幂等、SAVE03故障不ACK、SAVE04游客升级/退出、SAVE05备份/迁移、SAVE06导出隔离、SAVE07旧epoch拒绝及唯一active。未执行。
+
+## B02-03 固定生成身份与备份边界
+依据[D05世界生成执行契约](../design/WORLD_GENERATION.md)：持久化完整规范Seed、generatorVersion及实际影响Base的固定生成参数/数据身份；不以32位seedHash替代世界身份。若正式采用外部快照，须能按固定snapshotHash/mappingProfileHash及相关兼容版本复建，备份能取得并校验确切数据字节/旧生成器而非仅保存URL。Base与Delta独立；离屏结算、水位及变更保持原事务要求，未提交dirty不得驱逐。恢复/迁移先验证输入/版本、保存原库与Delta，缺固定快照或旧生成器时维护拒绝加载，不自动换Seed或回退；epoch隔离权威状态及消息，不参与静态底图随机化。以上逻辑约束不新增实际表字段或迁移，具体schema/事务/协议由B04与G3落实；原worlds等表及SAVE01–07未改变，正式测试未执行。
