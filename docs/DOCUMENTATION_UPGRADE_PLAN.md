@@ -28,11 +28,11 @@
 | 批次 | 任务数量 | 前置 | 优先级 | 状态 |
 |---|---:|---|---|---|
 | B01 状态同步与规范治理 | 10 | 无 | P0 | DONE（10/10） |
-| B02 地图与世界渲染设计 | 8 | B01 | P0 | PARTIAL（7/8） |
+| B02 地图与世界渲染设计 | 8 | B01 | P0 | DONE（8/8） |
 | B03 美术需求与验收体系 | 9 | B01/B02 | P0 | TODO |
 | B04 游戏功能与技术契约 | 12 | B01–B03 | P1 | TODO |
 | B05 文档质量与追溯机制 | 7 | B01–B04 | P1 | TODO |
-合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。B02-05按用户处理D05膨胀要求拆分四份权威子契约，实际目标由52调整为56份；B02-06另设地形素材映射子契约，当前目标57份，任务仍46项；4份原计划专项仍待建（B02-07已创建WORLD_RENDERING.md）。计划首次入库时46项尚未开始；当前 B01全部10项及B02-01至07已完成，29项待实施，具体见第12节。
+合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。B02-05按用户处理D05膨胀要求拆分四份权威子契约，实际目标由52调整为56份；B02-06另设地形素材映射子契约，当前目标57份，任务仍46项；4份原计划专项仍待建（B02-07已创建WORLD_RENDERING.md）。计划首次入库时46项尚未开始；当前 B01/B02全部18项已完成，28项待实施，具体见第12节。
 
 ## 3. B01：文档状态同步与规范治理（P0）
 目标：建立唯一可信当前状态，消除失效描述，统一开发、提交及验收规则。
@@ -57,13 +57,13 @@
 | ID | 状态 | 任务 | 工作及交付 |
 |---|---|---|---|
 | B02-01 | DONE | 地图决策归档 | [ADR-014](decisions/ADR-014-HEXAGONAL_EARTH.md)已归档研究授权、实查元数据、源码/DNS阻塞、许可限制及适配边界；正式采用未批准 |
-| B02-02 | DONE | 宏观地理数据契约 | [D05](design/WORLD_GENERATION.md)研究数据接口、来源、坐标/尺度、格式、快照、缓存及失败处理；真实获取仍受阻，详见第12节 |
-| B02-03 | DONE | 世界生成契约 | [D05执行契约](design/WORLD_GENERATION.md)明确生成身份、全局坐标、确定性、Region/Chunk生命周期、快照及恢复边界；见第12节 |
-| B02-04 | DONE | 自然地形 | [D05自然地形契约](design/WORLD_GENERATION.md)细化五群系、水系共边/内部规划、湖岸及连续衔接；见第12节 |
+| B02-02 | DONE | 宏观地理数据契约 | [D05宏观地理](design/WORLD_GEOGRAPHY.md)研究数据接口、来源、坐标/尺度、格式、快照、缓存及失败处理；真实获取仍受阻，详见第12节 |
+| B02-03 | DONE | 世界生成契约 | [D05执行契约](design/WORLD_GENERATION_CORE.md)明确生成身份、全局坐标、确定性、Region/Chunk生命周期、快照及恢复边界；见第12节 |
+| B02-04 | DONE | 自然地形 | [D05自然地形契约](design/WORLD_TERRAIN.md)细化五群系、水系共边/内部规划、湖岸及连续衔接；见第12节 |
 | B02-05 | DONE | 村庄与道路 | [D05村庄道路子契约](design/WORLD_SETTLEMENTS.md)：选址、五模板、共享道路、桥/水车、出生交易与保护；D05拆分四子契约，实际实现待G3 |
 | B02-06 | DONE | 地形与素材映射 | [D05材质子契约](design/WORLD_MATERIALS.md)明确批准纹理ID、逻辑/视觉边界、掩码/过渡、变体、缺失处理及正式验收；实际集成待G3 |
 | B02-07 | DONE | 世界渲染契约 | [WORLD_RENDERING](engineering/WORLD_RENDERING.md)统一渲染输入、相机/层/锚点/碰撞/遮挡、跨区实体与资源生命周期、预算核算及验收；正式实现待G3 |
-| B02-08 | TODO | 集成与验收规划 | 两种预览向统一渲染演进的任务、接口、测试 |
+| B02-08 | DONE | 集成与验收规划 | [WORLD_RENDERING第9节](engineering/WORLD_RENDERING.md#9-b02-08-集成与验收实施规划)既有G3依赖、双入口统一迁移顺序、验收矩阵、B03/B04交接；B02文档收口，实际实现待G3 |
 文档：新增 docs/decisions/ADR-014-HEXAGONAL_EARTH.md、docs/engineering/WORLD_RENDERING.md；更新 docs/design/WORLD_GENERATION.md、docs/engineering/ARCHITECTURE.md、PERFORMANCE.md、TEST_AND_ACCEPTANCE.md、docs/art/ENVIRONMENT_PLACEMENT.md、docs/REFERENCES.md、DESIGN.md、docs/ROADMAP.md、docs/decisions/README.md、docs/validation/OPEN_WORLD_01.md。
 验收：核实宏观数据是否可用及历史 DNS/源码访问阻塞，保留已知许可记录（完整分发审计按ADR015延后），不把待验证描述为成功。保留方格、Seed 及存档兼容约束。正式地图替换必须另行实测并获用户确认。本批不修改地图算法。
 建议提交：`docs(world): refine world generation and rendering contracts`。
@@ -257,7 +257,7 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 ## 12. 执行记录
 - 2026-12-01：按用户要求将5批46项任务及文档变更范围保存入库；仅创建本计划并增加文档索引入口，不开始 B01–B05。原审查未重跑全部测试或逐文件验证素材，历史结论须在对应任务核实。
 - 2026-12-01：回读原基线 Git 树，确认实际44份既有 Markdown，原统计漏计 DOCUMENTATION_PLAN.md；矩阵覆盖全部44份既有文档及7份计划新增，无重复或遗漏。本实施台账另计。
-- 下一任务：B02-08。B02-07世界渲染契约完成；集成与验收规划待完成，实际世界渲染/水网/道路/真实快照仍待G3验证。
+- 下一任务：B03-01。B02八项文档契约与集成验收规划完成；实际世界渲染、水网、道路、真实外部快照仍待验证，原正式门禁不变。
 
 
 ### B01-01 基线核查证据（2026-12-01）
@@ -390,3 +390,10 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 - 交付：[WORLD_RENDERING](engineering/WORLD_RENDERING.md)（原计划专项）统一两个Phaser入口输入职责、相机重定位/拾取、图层及全局稳定排序、锚点/独立遮挡/碰撞、跨Chunk实体唯一视图、资源引用和释放/旧结果拒绝、预算核算与验收。明确现有review不消费anchor、同Y不稳定、预加载及无正式流式资源释放、120px/s诊断与128px/s正式速度区别；未修改实现。理论RGBA8：每逻辑Chunk 4MiB，9/25/49块36/100/196MiB，当前48分片+2图集20MiB（不含人物/其他资源/副本）；25整块纹理超手机64MiB预算，实际策略待G3实测。文档现存53份、预计57份、4份原专项待建。
 - 核查：675组相机坐标逆变换（15×15坐标×3缩放）、225组重定位差值、30组同Y排序/重定位与加载顺序对照、9组引用与过期令牌断言，共939项，0失败。独立数学/小模型，非项目测试；固定基线[CI 46609020961/job 142509135394](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46609020961/job/142509135394)步骤success，未重跑/读详细日志。实际Region、正式权威服务端、真实纹理生命周期、真机/多人/性能及用户场景验收仍未完成；外部数据阻塞未重试。
 - 验收：仅Markdown；原21项G任务/依赖、29项T要求及状态不变；17/46、B02 7/8，下一项B02-08。无新增正式选型或需立即确认事项；未改代码、素材、配置、数据、LICENSE。提交由Git历史回溯。
+
+### B02-08 集成与验收规划及B02收口（2026-12-01）
+
+- 状态：DONE（文档规划与本批一致性验收）；输入固定基线 [c26bd53](https://github.com/zhengxia19/Infinite-Valley/tree/c26bd531de748164bba92780234dcff986df3497)，B01-10基线[1055749](https://github.com/zhengxia19/Infinite-Valley/tree/105574916b8e626cea21d819d2f54d56a246dc22)及D05五子契约、ADR014/015、WORLD_RENDERING、D13/D12/D17。原B02八项交付路径核对存在，已完成的文档任务不等于实现。
+- 交付：[WORLD_RENDERING第9节](engineering/WORLD_RENDERING.md#9-b02-08-集成与验收实施规划)以既有G3-01–07依赖安排工程、生成、权威状态、统一渲染、验收；细化五步迁移、接口责任、T/ART/PERF证据矩阵、原型与全量内容阶段区分、B03/B04交接及外部研究隔离。没有新增正式任务、技术选型、D编号或新文档；原D05总纲及五子契约不追加全文。
+- 收口核查：与B01-10固定Git树76cc849c20611538c263f2b393e121afb05a5741对照，B02-08交付范围合计29份变更Markdown（含新增7份），无删除、无非Markdown变更；B02-01至07与ADR015共8个既有提交，加本次为9个提交。53份现存Markdown，4份原专项待建，预计57份。 原21项G行及29项T行保留，46项B任务仅本次B02-08转DONE，B01/B02共18/46，B02 8/8，B03 0/9。基线[CI 46612048467/job 142519522238](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46612048467/job/142519522238) npm test/build/Chromium/上传步骤success，未本地重跑或读取详细日志，未新增游戏测试结果；证据[OPEN_WORLD_01](validation/OPEN_WORLD_01.md)。历史验证保留，外部快照未获取且未重试，HE-B01/B03 BLOCKED、HE-B04 NOT_RUN、HE-B05待确认、HE-B02延后。正式G3、真机、用户验收仍未完成。
+- 结论：B02文档收口通过；无新需立即确认事项，不改源码/素材/配置/数据/LICENSE，不正式替换地图。下一项B03-01全仓素材盘点，不提前生成素材或实施G3。提交由Git历史回溯。

@@ -111,3 +111,6 @@ PERF01–07均未完整验收：PERF01有单次启动诊断，PERF06有缓存条
 
 ## B02-07 世界渲染契约补记（2026-12-01）
 [WORLD_RENDERING](WORLD_RENDERING.md)细化相机/拾取、稳定排序、锚点/遮挡、跨区实体、缓存和恢复核查，并映射原WORLD/ART/T/PERF验收；原T01–29及ART/PERF状态保持。675组相机坐标逆变换（15×15坐标×3缩放）、225组重定位差值、30组同Y排序/重定位与加载顺序对照、9组引用与过期令牌断言，共939项，0失败。仅独立数学/小模型，未调用Phaser；纹理成本为理论，基线[CI 46609020961](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46609020961)步骤成功，未本地重跑。真实生成/多人、真机及实时用户确认仍待G3。[验证记录](../validation/OPEN_WORLD_01.md)。
+
+## B02-08 集成验收规划入口（2026-12-01）
+[WORLD_RENDERING第9节](WORLD_RENDERING.md#9-b02-08-集成与验收实施规划)建立原G3任务、双入口迁移和验收证据矩阵；D13原T01–29、ART01–05、PERF01–07及状态不变。B02文档完成不是功能通过；实际样片、双端/多人、设备/长途、恢复和用户确认仍按D17原门禁。基线[CI 46612048467](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46612048467)步骤成功，未本地重跑；[验证记录](../validation/OPEN_WORLD_01.md)。
