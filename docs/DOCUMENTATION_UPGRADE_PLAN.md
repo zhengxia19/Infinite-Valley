@@ -25,12 +25,12 @@
 ## 2. 批次总览
 | 批次 | 任务数量 | 前置 | 优先级 | 状态 |
 |---|---:|---|---|---|
-| B01 状态同步与规范治理 | 10 | 无 | P0 | PARTIAL（8/10） |
+| B01 状态同步与规范治理 | 10 | 无 | P0 | PARTIAL（9/10） |
 | B02 地图与世界渲染设计 | 8 | B01 | P0 | TODO |
 | B03 美术需求与验收体系 | 9 | B01/B02 | P0 | TODO |
 | B04 游戏功能与技术契约 | 12 | B01–B03 | P1 | TODO |
 | B05 文档质量与追溯机制 | 7 | B01–B04 | P1 | TODO |
-合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。计划首次入库时46项尚未开始；当前 B01-01 至 B01-08 已完成，38项待实施，具体见第12节。
+合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。计划首次入库时46项尚未开始；当前 B01-01 至 B01-09 已完成，37项待实施，具体见第12节。
 
 ## 3. B01：文档状态同步与规范治理（P0）
 目标：建立唯一可信当前状态，消除失效描述，统一开发、提交及验收规则。
@@ -44,7 +44,7 @@
 | B01-06 | DONE | 清理过时内容 | 工程、素材、历史验证及附属说明状态已同步；见第12节 |
 | B01-07 | DONE | 强化 Agent 规范 | 已重构 [AGENTS.md](../AGENTS.md)，明确确认、范围、测试、提交与回读门禁；见第12节 |
 | B01-08 | DONE | 同步测试状态 | [D13逐T01–29证据矩阵](engineering/TEST_AND_ACCEPTANCE.md)及验证记录已同步；见第12节 |
-| B01-09 | TODO | 同步许可及来源 | 实际依赖、代码、AI 素材、许可证据；缺证标记待审计 |
+| B01-09 | DONE | 同步许可及来源 | [D21许可与来源审计基线](../THIRD_PARTY_NOTICES.md)，已核实上游许可原文、实际引用、素材来源及缺证；见第12节 |
 | B01-10 | TODO | 一致性验收 | 状态、路线图、规范与实现交叉检查 |
 文档：新增 docs/PROJECT_STATUS.md；更新 README.md、DOCUMENTATION_PLAN.md、AGENTS.md、docs/ROADMAP.md、docs/engineering/DEVELOPMENT_GUIDE.md、DEPLOYMENT.md、TEST_AND_ACCEPTANCE.md、docs/validation/OPEN_WORLD_01.md、THIRD_PARTY_NOTICES.md、docs/decisions/README.md。
 验收：以 commit、实际代码、测试、用户确认作为状态证据；区分历史和现行规则。CI 成功不等于正式游戏验收。不修改源码或新增功能。
@@ -250,7 +250,7 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 ## 12. 执行记录
 - 2026-12-01：按用户要求将5批46项任务及文档变更范围保存入库；仅创建本计划并增加文档索引入口，不开始 B01–B05。原审查未重跑全部测试或逐文件验证素材，历史结论须在对应任务核实。
 - 2026-12-01：回读原基线 Git 树，确认实际44份既有 Markdown，原统计漏计 DOCUMENTATION_PLAN.md；矩阵覆盖全部44份既有文档及7份计划新增，无重复或遗漏。本实施台账另计。
-- 下一任务：B01-09。实质性设计变更或证据不足需用户决策时单独列明。
+- 下一任务：B01-10。实质性设计变更或证据不足需用户决策时单独列明。
 
 
 ### B01-01 基线核查证据（2026-12-01）
@@ -312,3 +312,10 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 - 最新[CI 46581285269/job 142416195489](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46581285269/job/142416195489)：原生测试12/12通过、0失败；构建与单页Chromium成功，163源/199运行组件、18配准对象、2图集、48诊断区块；栅格71ms、启动608ms、跨桥921.3904、遮挡1/复位清零、errors=[]、35.7995FPS/p95 33.4ms（短时headless）。artifact 15454154356元数据已核实，未下载内部截图；未本地重跑。历史环境故障和素材拒绝记录保留。
 - 交付：[D13](engineering/TEST_AND_ACCEPTANCE.md) 保留29项原验收文字，逐项增加状态、证据ID、范围与剩余验收；原生W01–04/A01–08与额外B01脚本证据索引，ART/PERF状态及失败/未测口径。正式T共0 PASS、9 PARTIAL、19 NOT_RUN、0 FAIL（无正式失败证据）、1 NEEDS_CONFIRMATION（T14技术前置未齐，不请求当前批准）；与原型CI通过数分离。更新OPEN_WORLD_01、ENVIRONMENT_PLACEMENT、D17及PROJECT_STATUS。
 - 验收：逐项比较原T编号/要求保持一致，29项唯一、状态统计一致，原门禁保留；核对内部路径与实际差异仅Markdown、任务状态8/46、下一项B01-09。无新产品决策、未修改源码、素材、配置、测试脚本或实际验收标准，无实施阻塞及需立即确认事项。提交由Git历史回溯。
+
+### B01-09 许可与来源审计基线（2026-12-01）
+- 状态：DONE（许可登记和缺证审计基线完成，实际许可闭环PARTIAL，G6授权门禁未通过）。输入：[main @ b59241a](https://github.com/zhengxia19/Infinite-Valley/tree/b59241a3d38e86ea63eb34a1d1f495deb24b4eaa)、Git树、LICENSE、package.json、实际31份源码/脚本/HTML引用及来源线索扫描、核心代码实现、资产目录、生成ID及Manifest/README历史证据。无新增依赖或素材。
+- 直接核实12组特定上游版本/commit许可文本及blob SHA：Phaser4.2.1、TS5.9.3、Vite8.4.0、Playwright1.56.1、Node22.23.5、npm10.9.9、三个实际Actions SHA及历史Pillow12.3.0/NumPy2.3.5/SciPy1.17.0；另核TS第三方通知、Vite包级与根许可、Playwright NOTICE/core声明、上游依赖范围。公开OpenAI个人条款已查询，不能证明每批历史适用及输入权利。初次网页直接读取上游文件失败，改用GitHub固定ref读取成功；未下载实际npm包/构建物或重算素材PNG哈希。
+- 最新[CI 46581864403/job 142418140749](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46581864403/job/142418140749)：12项通过/0失败，Node22.23.5、npm10.9.9、Vite8.4.0，实际Actions提交SHA及Node20运行时弃用警告已记录，构建/Chromium成功，33.6550FPS/p95 33.4ms（headless非真机）。未本地重跑游戏测试。
+- 交付：[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)，L01–19软件/依赖项、C-L01–05代码、A-L01–10素材来源、LIC-01–06未闭合事项；明确实际运行/开发/参考边界、许可原文及再分发要求，缺lockfile/实际传递依赖和bundle清单、内置算法出处、AI输入/模型/当时条款、早期原稿与新资源许可待审。未发现已证实冲突，不宣称完整合规。后续B02/B03/B04/G3/G6按责任闭合；不更改核心设计、现有视觉批准、LICENSE或任何源码/二进制/配置。
+- 验收：核对实际源码/配置/素材路径、12组上游许可引用及文档内部链接、任务状态9/46、下一项B01-10；本任务无剩余执行阻塞，无需立即决定新方案。实际权利缺证及发布限制如实保留；提交由Git历史回溯。
