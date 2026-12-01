@@ -75,7 +75,7 @@ def declared_paths(value, manifest_url):
     elif isinstance(value, list):
         values = value
     elif isinstance(value, str) and value.lower().endswith('.png') and '{' not in value:
-        u = urljoin(BASE if value.startswith(('height/', 'hydrorivers/')) else manifest_url, value)
+        u = urljoin('https://hexagonal.earth/' if value.startswith('maps/') else BASE if value.startswith(('height/', 'hydrorivers/')) else manifest_url, value)
         parsed = urlsplit(u)
         return {u} if parsed.scheme == 'https' and parsed.netloc == 'hexagonal.earth' and parsed.path.startswith('/maps/') else set()
     else:
@@ -123,11 +123,80 @@ def discover():
             print(json.dumps(result), flush=True)
 
 
+import csv
+import io
+import math
+import zipfile
+
+
+def inspect_zip(payload):
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        entries = [i for i in z.infolist() if not i.is_dir()]
+        size = sum(i.file_size for i in entries)
+        if size > 512 * 1024 * 1024 or len(entries) > 1000:
+            raise ValueError('ZIP inspection budget exceeded')
+        if z.testzip() is not None:
+            raise ValueError('ZIP CRC failure')
+        shapes = []
+        for entry in entries:
+            if entry.filename.lower().endswith('.shp'):
+                with z.open(entry) as f:
+                    header = f.read(100)
+                if len(header) != 100 or struct.unpack('>I', header[:4])[0] != 9994 or struct.unpack('<I', header[28:32])[0] != 1000:
+                    raise ValueError('invalid Shapefile header')
+                shapes.append({'name': entry.filename, 'shape_type': struct.unpack('<I', header[32:36])[0]})
+        return {'entries': len(entries), 'uncompressed_bytes': size, 'suffixes': sorted({i.filename.rsplit('.', 1)[-1].lower() for i in entries}), 'shapefiles': shapes, 'crc_ok': True}
+
+
+def inspect_csv(payload):
+    rows = list(csv.reader(io.StringIO(payload.decode('utf-8'))))
+    if rows[:2] != [['latitude', 'longitude', 'z'], ['degrees_north', 'degrees_east', 'm']]:
+        if not (len(rows) >= 2 and rows[0] == ['latitude', 'longitude', 'z'] and rows[1][:2] == ['degrees_north', 'degrees_east'] and rows[1][2:] == ['meters']):
+            raise ValueError('unexpected ERDDAP CSV header/units')
+    samples = [tuple(map(float, row)) for row in rows[2:]]
+    if not samples or any(len(p) != 3 or not all(math.isfinite(v) for v in p) or p[2] == -99999 for p in samples):
+        raise ValueError('invalid or missing sample')
+    lats, lons, heights = zip(*samples)
+    if len(set(zip(lats, lons))) != len(samples) or len(set(lats)) * len(set(lons)) != len(samples):
+        raise ValueError('incomplete or duplicated grid')
+    return {'rows': len(samples), 'latitudes': len(set(lats)), 'longitudes': len(set(lons)), 'latitude_range': [min(lats), max(lats)], 'longitude_range': [min(lons), max(lons)], 'elevation_m_range': [min(heights), max(heights)]}
+
+
+def originals():
+    targets = [
+        ('holdridge', 'https://datadownload-production.s3.dualstack.us-east-1.amazonaws.com/Holdridge_Life_Zones.zip', 8 * 1024 * 1024, inspect_zip),
+        ('hydrorivers_asia', 'https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_as_shp.zip', 128 * 1024 * 1024, inspect_zip),
+        ('etopo_sample', 'https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.csv?z%5B(44):1:(45)%5D%5B(8):1:(9)%5D', 2 * 1024 * 1024, inspect_csv),
+    ]
+    for name, url, limit, fn in targets:
+        out = {'id': name, 'url': url}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Infinite-Valley research probe/1'}), timeout=60) as r:
+                out.update(http=r.status, final_url=r.geturl())
+                payload = r.read(limit + 1)
+            if len(payload) > limit:
+                raise ValueError('response budget exceeded')
+            out.update(bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest())
+            out.update(fn(payload), status='INSPECTED')
+        except (OSError, ValueError, zipfile.BadZipFile) as exc:
+            out.update(status='ERROR', error=str(exc))
+        print(json.dumps(out), flush=True)
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['--self-test']:
         self_test()
+        assert declared_paths(['maps/hydrorivers/v2/mobile/level-12.png'], BASE + 'hydrorivers/v2/manifest.json') == {BASE + 'hydrorivers/v2/mobile/level-12.png'}
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('test.txt', 'test')
+        assert inspect_zip(buf.getvalue())['crc_ok']
+        assert inspect_csv(b'latitude,longitude,z\ndegrees_north,degrees_east,m\n44,8,-50\n44,9,500\n45,8,100\n45,9,600\n')['rows'] == 4
+        print('3 additional synthetic checks passed')
     elif sys.argv[1:] == ['--discover']:
         discover()
+    elif sys.argv[1:] == ['--originals']:
+        originals()
     elif not sys.argv[1:]:
         with ThreadPoolExecutor(max_workers=3) as executor:
             results = list(executor.map(probe, TARGETS))
@@ -135,4 +204,4 @@ if __name__ == '__main__':
             print(json.dumps(result, ensure_ascii=False), flush=True)
         sys.exit(0 if all(r['status'] in ('HEADER_OK', 'JSON_OK') for r in results) else 1)
     else:
-        sys.exit('usage: probe_hexagonal.py [--self-test|--discover]')
+        sys.exit('usage: probe_hexagonal.py [--self-test|--discover|--originals]')
