@@ -25,18 +25,18 @@
 ## 2. 批次总览
 | 批次 | 任务数量 | 前置 | 优先级 | 状态 |
 |---|---:|---|---|---|
-| B01 状态同步与规范治理 | 10 | 无 | P0 | TODO |
+| B01 状态同步与规范治理 | 10 | 无 | P0 | PARTIAL（1/10） |
 | B02 地图与世界渲染设计 | 8 | B01 | P0 | TODO |
 | B03 美术需求与验收体系 | 9 | B01/B02 | P0 | TODO |
 | B04 游戏功能与技术契约 | 12 | B01–B03 | P1 | TODO |
 | B05 文档质量与追溯机制 | 7 | B01–B04 | P1 | TODO |
-合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。本次仅保存计划，46 项尚未开始。
+合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。计划首次入库时46项尚未开始；当前 B01-01 已完成，45项待实施，具体见第12节。
 
 ## 3. B01：文档状态同步与规范治理（P0）
 目标：建立唯一可信当前状态，消除失效描述，统一开发、提交及验收规则。
 | ID | 状态 | 任务 | 工作及交付 |
 |---|---|---|---|
-| B01-01 | TODO | 重新核查基线 | 最新 commit、目录、源码、依赖、测试、素材、CI；记录证据 |
+| B01-01 | DONE | 重新核查基线 | 最新 commit、目录、源码、依赖、测试、素材、CI已核查；见第12节证据 |
 | B01-02 | TODO | 建立项目状态 | 完成、部分完成、待办、受阻、待确认；可追溯 |
 | B01-03 | TODO | 重构文档索引 | 职责、权威范围、依赖、适用阶段 |
 | B01-04 | TODO | 修正路线图 | 保留 G0–G6，更新真实进度、依赖和剩余项 |
@@ -250,4 +250,23 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 ## 12. 执行记录
 - 2026-12-01：按用户要求将5批46项任务及文档变更范围保存入库；仅创建本计划并增加文档索引入口，不开始 B01–B05。原审查未重跑全部测试或逐文件验证素材，历史结论须在对应任务核实。
 - 2026-12-01：回读原基线 Git 树，确认实际44份既有 Markdown，原统计漏计 DOCUMENTATION_PLAN.md；矩阵覆盖全部44份既有文档及7份计划新增，无重复或遗漏。本实施台账另计。
-- 下一任务：B01-01。实质性设计变更或证据不足需用户决策时单独列明。
+- 下一任务：B01-02。实质性设计变更或证据不足需用户决策时单独列明。
+
+
+### B01-01 基线核查证据（2026-12-01）
+- 状态：DONE（仅完成基线核查，不代表 G3 或其余 B01 任务完成）。审查输入：[main 固定提交 d664ce4](https://github.com/zhengxia19/Infinite-Valley/tree/d664ce49db6c4ccdea23f78c9cf07e03ae2a1566)，Git 树 `43c3685df2f1fbf8c68d84f95584fd9206811d2c`，递归结果未截断。与原审查基线 `6900d72` 比较，仅 DOCUMENTATION_PLAN.md 与本台账变化，源码、资产及工作流不变。当前核查提交前共305个树条目（264个文件、41个目录）、45份Markdown、160个独立PNG文件（不含ZIP内部及运行生成图片）、176个 assets/ 文件、6个 src/ 文件、2个 tests/ 文件。
+- 文档矩阵：44份原有文档全数存在，另有本台账1份；计划新增的7份专项文档尚不存在，G6的 CHANGELOG.md、docs/PLAYER_GUIDE.md 未创建，符合既定范围。此处为存在性核验，不是44份文档内容最终审查。
+- 实际源码：`src/world/generator.ts` 为 prototype-0.1 确定性地表生成器，32×32 Tile Chunk、512×512 Tile Region 常量、负坐标、NFC种子、噪声地形、稳定资源ID、邻域mask、25区块缓存及预览出生点；`src/client/main.ts` 为占位图形探索预览，`/?review=1` 动态导入 `src/client/asset-review.ts`，实际人物与素材、两隔离场景、季节、缩放、门和遮挡；`asset-review-core.mjs`、`terrain-stitch.mjs` 为组合及地形处理。两入口同用Phaser，不是两套正式引擎；未统一为正式程序化村庄/自然世界。区域连续水系道路、正式出生BFS、跨区域建筑与碰撞以及服务端/客户端黄金hash仍待验证。仓库无 src/server、src/simulation、src/protocol、src/content、src/agent、skills/infinite-valley 实现；正式账号、SQLite权威存档、多人同步、AI SDK/MCP及管理员CLI未实现。未发现 Hexagonal Earth 集成文件或依赖；历史研究细节待 B02 核实。
+- 工程依赖：`package.json` 版本0.0.1，Node >=22.12.0、Phaser 4.2.1、TypeScript 5.9.3、Vite ^8.0.8；CI实际解析Vite 8.4.0。Playwright 1.56.1 在CI临时安装。无 package-lock.json，CI用npm install而非npm ci；Node 22大版本及 Actions v4 未完全锁定。已提供 dev、typecheck、build、test、assets:review、predev、prebuild；尚无正式服务端、lint、多人e2e/load脚本。生成的 public/asset-review/、dist/ 不入Git。依赖锁定属后续工程实施，不在本任务修改。
+- CI直接证据：[运行46567940607](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46567940607)，[job 142371534063](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46567940607/job/142371534063)，2026-12-01 UTC，head为上述固定提交。直接读取工作流步骤与原始job日志：Node原生测试12项通过、0失败（world 4、asset-review 8）；npm install、资产构建、tsc、Vite生产构建、Chromium安装、浏览器交互及artifact上传均成功。源码测试覆盖负坐标/NFC、30种子边界/顺序/资源归属、1000区块缓存上限、坐标边界、163组件归档、分层合成、分区像素一致、桥/门/碰撞、建筑入口/水车、图集等；不等于正式服务端或真实设备性能验收。
+- 最新CI实际测量：构建日志 source=163、refined=199、registered=18、atlasPages=2、removed=20、chunks=48；浏览器 crossedX=922.7576、occluded=1，脚本含离开遮挡后清零断言，页面 errors=[]；帧率23.5977 FPS、p95帧间隔50.1ms，采样约2秒，headless CI runner，不是PC/手机性能基准，不宣称D12通过。测试artifact ID15449022324，名称 asset-review-browser-results，526388字节，查询时未过期（2027-03-01 UTC到期）；仅核验artifact元数据，未下载查看内部截图。CI日志另有Actions v4的Node20运行时弃用警告，留B01-09/B04/B05及后续工程任务评估，非当前构建失败。
+- 素材实存核验：160个独立PNG包括 environment_v1候选36（34组件+2预览）、environment_layers_v1派生30、男女V2角色各14共28、农事动作4、旧环境母版5、V3水体14/岩石12、V4环境23、新批准母版5、placement_v3预览3。统计不等于资产ID或用户验收数。components.zip 存在，1415543字节；approved_review.html 存在，1881798字节；本次CI资产构建读取两者并逐组件核验163个PNG一致，构建199运行组件及2页图集。五张新母版全部存在，Git树字节数与 masters_manifest.json 一一吻合：
+  - terrain_ground.png 3518517字节
+  - building_components.png 2125872字节
+  - bridge_modules.png 2423708字节
+  - trees_refined.png 3079098字节
+  - fences_and_props.png 2220293字节
+  本次没有重新下载五张大PNG逐字节计算SHA-256；历史归档记录称已复验，当前仅核实文件存在、长度、清单及历史证据。不得将母版存在、原稿视觉确认、技术处理或隔离Phaser场景通过等同于正式世界/完整D09验收。原批准状态保持。
+- 后续文档修正线索：README仍称完整构建待确认；OPEN_WORLD_01仍称CI待执行；DEVELOPMENT_GUIDE称无源码；DEPLOYMENT称无实际构建；TEST_AND_ACCEPTANCE整体未执行；THIRD_PARTY_NOTICES仍称依赖未安装及AI素材未生成；ROADMAP状态未跟进；旧32×48人物规格、旧图片验收措辞、环境资产历史状态需要区分现行规则和历史。B01-02至B01-09分别处理，不在本次提前修订。原C01–C26、单一世界及素材确认门禁保持。
+- 验收范围：已读取最新远端提交/完整树、变更比较、计划矩阵、主要实现与配置、测试源码、CI步骤与日志、素材清单及文件元数据。B01-01所需基线证据已具备；未本地重跑测试、未做逐素材内容/许可审计、未访问正式运行实例、未完成用户实时验收或真机/多人/性能测试；这些不属于本任务完成声明。无新素材、源码、配置或设计修改，无待用户决定事项。
+- 交付：本台账内基线证据与任务状态，同一独立 Git 提交（提交号从本段所在Git历史回溯，避免自引用）。下一任务 B01-02，建立 PROJECT_STATUS.md；B01-02 至 B05-07 保持 TODO。
