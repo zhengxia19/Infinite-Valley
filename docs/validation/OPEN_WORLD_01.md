@@ -1,6 +1,9 @@
 # 开放世界原型实施与验证（OPEN_WORLD_01）
 
-## 2026-12-01 当前结果（B01-08）
+## 2026-12-01 当前结果（B01-10）
+最新回归 [CI 46582742016 / job 142421082110](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46582742016/job/142421082110)（92403eb）：12/12原生测试、0失败，构建/Chromium成功；栅格73ms、ready689ms、跨桥922.0156、遮挡1并清零、errors=[]、29.8701FPS/p95 50ms。原B01-08证据及T矩阵状态保留，未本地重跑，不扩大正式验收范围。
+
+### B01-08 固定证据快照
 [CI 46581285269 / job 142416195489](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46581285269/job/142416195489)，对应main @ f0d07bf：原生测试12项通过（world 4、asset-review 8），0失败；npm安装、资产构建、类型检查、Vite8.4.0构建、Chromium素材交互和报告上传成功。构建163源组件/199运行组件/18配准对象/2页图集/48诊断地形区块；跨桥x=921.3904、occluded=1、errors=[]，启动608ms、35.7995FPS、p95帧间隔33.4ms，仅约2秒headless测量，不代表真机或正式D12验收。
 根路径探索仍为占位图形，/?review=1为实际批准素材与人物的隔离Phaser诊断场景，非正式共享世界；两入口未统一。无lockfile、完整跨区域水路聚落、BFS出生、服务端及客户端黄金hash、多人/AI/持久化、真机、完整用户正式样片验收。G3-02/05仍PARTIAL；本次未重新运行本地测试，详见[D13逐T01–29证据矩阵](../engineering/TEST_AND_ACCEPTANCE.md)：0完整通过、9部分、19未执行、0正式失败、1待用户正式验收且前置未齐；12个原生测试及单页Chromium脚本通过仅证明实际覆盖。B01-06历史核查见[CI 46578295814](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46578295814)，不删除既有记录。
 
