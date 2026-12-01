@@ -19,7 +19,7 @@ v2.0 · 2026-11-27 · 历史资料级研究；下述复用判断仅针对本轮�
 | [MADR](https://adr.github.io/madr/) / [Diátaxis](https://diataxis.fr/) | ADR与文档组织 | 采用轻量版 |
 | [Phaser Map Gen](https://github.com/blixxurd/phaser-map-gen)、[OpenWorld RPG](https://github.com/SihanXU/openworld)、[Isles of Inconstance](https://github.com/chrisriv10/Isles-of-Inconstance) | 区块、模拟分离、农业系统候选研究 | 前期发现的候选，未做源码/运行/许可证审计，不作为依赖 |
 
-本轮重点复核了 Phaser API、Red Blob 噪声局限、MDN 存储与 Vite 静态部署。其余为前期调研入口，版本/commit 未固定。借鉴思想不等于复制源代码。需要复用时，先固定 commit、确认许可证及 NOTICE、最小化依赖、运行测试、登记 THIRD_PARTY_NOTICES。研究记录包含来源、访问日期、复用决策、验证证据。不得将概念截图当授权素材。
+本轮重点复核了 Phaser API、Red Blob 噪声局限、MDN 存储与 Vite 静态部署。其余为前期调研入口，版本/commit 未固定。借鉴思想不等于复制源代码。私人研究复用时固定版本/commit、最小化依赖、运行测试、登记来源与已知条款；完整公开分发许可及NOTICE审计按ADR015延后至实际分发前。受限第三方资源只在允许的范围内本地测试，不写入公开仓库。研究记录包含来源、访问日期、复用决策、验证证据。不得将概念截图当授权素材。
 
 ## 共享世界与AI（新增）
 | 来源 | 借鉴与边界 |
@@ -34,3 +34,6 @@ v2.0 · 2026-11-27 · 历史资料级研究；下述复用判断仅针对本轮�
 
 ## Hexagonal Earth 研究补记（B02-01，2026-12-01）
 见 [ADR-014](decisions/ADR-014-HEXAGONAL_EARTH.md)。[官网](https://hexagonal.earth/)及[来源元数据](https://hexagonal.earth/maps/sources.json)可读；[官网指向的源码](https://github.com/alexvansande/hexagonal-world)和LICENSE网页及仓库API返回404，容器DNS失败重现，实际栅格未下载。独立来源包括Natural Earth、NOAA、NASA/GEBCO、Holdridge/UNEP-WCMC与HydroRIVERS，分别审查许可；其中Holdridge商业/再分发限制与HydroSHEDS v1独立再分发限制不能由官网CC BY 4.0声明覆盖。仅宏观约束研究，不采用六角网格或复制外部美术；原始许可及后续门禁见ADR014与D21。
+
+
+2026-12-01 ADR015用户确认私人研究/测试口径：上述许可记录保留为历史及未来分发审计证据，当前优先实际数据获取、格式、质量与适配验证，不因商业许可未闭合切换研究方案。

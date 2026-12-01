@@ -6,6 +6,8 @@
 
 [项目当前状态](docs/PROJECT_STATUS.md) · [开发路线图](docs/ROADMAP.md) · [完整文档索引](DOCUMENTATION_PLAN.md) · [文档治理任务](docs/DOCUMENTATION_UPGRADE_PLAN.md)
 
+**项目用途：私人研究与测试（非商业运营）。** 按ADR015，完整商业/再分发许可审计不阻塞本地技术验证；当前仓库仍为公开GitHub仓库，不上传有分发限制的第三方研究样本。公开发布或商业化须另行确认。
+
 ## 1. 当前可运行内容
 
 | 模块 | 已有实现 | 当前限制 |
@@ -80,4 +82,4 @@ Agent接手前先读AGENTS.md及上述接续开发入口，按既定依赖实施
 
 ## 6. 许可与来源
 
-项目现有MIT [LICENSE](LICENSE) 原样保留；第三方依赖、外部参考、生成素材及其许可/来源须独立登记于 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，完整审计仍待完成。MIT不自动覆盖所有第三方素材或工具，不将参考链接等同为使用许可。
+项目现有MIT [LICENSE](LICENSE) 原样保留；第三方依赖、外部参考、生成素材及其许可/来源须独立登记于 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，完整分发许可审计按ADR015延后至实际公开分发或商业化前。MIT不自动覆盖所有第三方素材或工具，不将参考链接等同为使用许可。
