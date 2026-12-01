@@ -16,3 +16,25 @@
 
 ## 第二批：Phaser探索预览（2026-11-27历史记录）
 实现32px占位地形、3×3绘制与5×5数据缓存、坐标重定位、脚底排序、玩家移动及键盘/触屏控制、失焦清理。固定种子仅预览，不允许创建正式世界，也不保存任何数据。Phaser 4.2.1、TypeScript 5.9.3、Vite 8候选；依赖尚未安装，未生成lockfile。当前执行环境DNS不可用，尚未进行TypeScript编译、Phaser运行或真实截图。已添加GitHub Actions执行Node原生测试及联网构建；CI结果待核验。所有绘图为代码生成占位图形，不是批准的美术素材。下一步：CI核验和提交lockfile、区域连续水系和道路、正式出生区可达性、真实自然样片；之后接入权威服务端。
+
+## B02-02 宏观数据契约实查（2026-12-01）
+基线[5b6fafd](https://github.com/zhengxia19/Infinite-Valley/tree/5b6fafd0422589a2ad266618901fa74c3e222c04)，隔离Linux容器Python标准库和网页读取；无项目源码/依赖/配置变化。契约见[D05](../design/WORLD_GENERATION.md)。
+
+### 数据访问
+网页实际读官网及 https://hexagonal.earth/maps/sources.json（203行）；height/manifest.json、hydrorivers/v2/manifest.json、ecology-data-v2.png、hydrorivers/v2/mobile/level-12.png工具不可访问，未取HTTP状态。HydroRIVERS原始全球/亚洲ZIP点击返回工具不支持application/zip（工具400，不证明上游HTTP400）；NASA原两资料地址重定向合并页。容器Python urllib.request.Request(url, headers={'Range':'bytes=0-31','User-Agent':'Infinite-Valley research check'})，urlopen(timeout=6)，并发8；sources.json、ecology-data-v2.png、height/manifest.json、hydrorivers/v2/manifest.json、hydrorivers/v2/mobile/level-12.png、Holdridge_Life_Zones.zip、sst.ltm.1991-2020.nc、ne_10m_bathymetry_all.zip（完整URL见D05），8/8 URLError [Errno -3] Temporary failure in name resolution，0成功、0真实数据字节。未测试用户环境，未取HTTP响应码/PNG头/hash。真实栅格下载/解码/规范化/集成BLOCKED或NOT_RUN；HE-B01/B03保留。
+
+### 合成坐标验证（独立数学实验，不是项目测试）
+实际运行Python fractions.Fraction，北朝上4×2人工栅格两行[0,10,20,30]、[40,50,60,70]。u=((lon+180)%360)*4/360−1/2，v=(90−lat)*2/180−1/2；v钳制[0,1]，经度索引mod4；双线性有理数权重、分类floor(index+1/2)。10组断言全通过：
+| 检查 | 预期及实际 |
+|---|---|
+| 像元中心 | (-135,45)→0 |
+| 经度接缝 | (-180,45)与(180,45)均15 |
+| 双线性 | (-90,0)→25 |
+| 分类平局 | (-90,0)最近邻→50 |
+| 极点 | (-135,90)→0；(-135,-90)→40 |
+| 负Chunk | -1→chunk=-1, local=31 |
+| 负Region | -513→region=-2, local=511 |
+| 非法纬度 | 91°拒绝 |
+| 逆序 | x=-513..513的1027点，正/逆序采样字典一致 |
+| 全局坐标等式 | r=-1,0,1时r*512与(r+1)*512−512同坐标采样一致；仅等式检查，非独立Region生成 |
+1027点测试行：y=0；lon=-135+(2*x+1)/2048，lat=45-(2*y+1)/2048；双线性非负值按floor(value+1/2)量化单字节，按x从-513到513拼接。SHA-256：241f676dc4eb5ac797b8012cbd9f2a429534c6add0118ce38289bb075afb4c24；仅合成测试，不是外部数据hash。尺寸算术：H 233280000B/222.473MiB；E 3110400B/2.966MiB；R desktop单通道9331200B/8.899MiB、mobile 1036800B/0.989MiB。未测缓存内存、吞吐或首屏。未重跑CI/Node/Chromium，不改变D13、WORLD01–06验收状态。B02-03继续契约，G3实际数据适配仍需真实证据。

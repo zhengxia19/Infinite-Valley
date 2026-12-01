@@ -78,7 +78,7 @@ D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理
 | [docs/art/CHARACTER_SAMPLE_VALIDATION.md](docs/art/CHARACTER_SAMPLE_VALIDATION.md) | G3/B03 | D03/D09 | 早期A06-S01男角色样本试验与限制；不覆盖V2批准及当前尺寸 | 历史证据 |
 | [docs/art/ENVIRONMENT_PLACEMENT.md](docs/art/ENVIRONMENT_PLACEMENT.md) | G3–G5/B02/B03 | D03/D05/D09、资产清单 | 环境组合、入口/桥梁/拼接/遮挡的技术约束与分批验证证据；历史段与现况分离 | 现存待同步 |
 | [docs/validation/OPEN_WORLD_01.md](docs/validation/OPEN_WORLD_01.md) | G3/B01/B02 | D05/D10/D13/实际源码CI | 地表与探索原型实际验证记录；不替代D13正式验收标准 | 历史验证/待同步 |
-| [docs/decisions/ADR-014-HEXAGONAL_EARTH.md](docs/decisions/ADR-014-HEXAGONAL_EARTH.md) | B02-01/G2–G3 | D05/D18/D19/D21、已确认研究范围 | 地图宏观数据研究决策、实际访问与许可核查、适配及待确认项 | 研究已确认；技术获取受阻、正式采用未批准，分发许可审计延后 |
+| [docs/decisions/ADR-014-HEXAGONAL_EARTH.md](docs/decisions/ADR-014-HEXAGONAL_EARTH.md) | B02-01/G2–G3 | D05/D18/D19/D21、已确认研究范围 | 地图宏观数据研究决策、实际访问与许可核查、适配及待确认项 | 研究已确认；B02-02数据契约已建立，真实获取受阻、正式采用未批准，分发许可审计延后 |
 既有素材目录内的批准历史与技术记录继续有效，B03将在不丢失原证据的情况下分离需求、库存和验收职责。B01-06已完成过时状态清理，B03-08仍需专项历史文档修正，不能据此宣称这些文档均已最新。
 
 ## 5. 素材/工具附属说明（现存10份）
@@ -112,7 +112,7 @@ B02地图ADR只能记录已核实的研究范围、结果及决策状态，不�
 |---|---|---|
 | 任何任务 | D15、本索引、项目状态、D17、治理台账 | 实际对应专项、状态/任务与证据 |
 | 需求、玩法、内容 | D01/D02、D04–08、D24–26 | 权威设计、相应D13验收、D17；核心变更先用户确认与ADR |
-| 地图与渲染 | D03/D05/D09/D10/D12/D13、环境组合；[地图ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)及后续WORLD_RENDERING | 生成规则、渲染契约、验证记录、状态及任务 |
+| 地图与渲染 | D03/D05/D09/D10/D12/D13、环境组合；[地图ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)及后续WORLD_RENDERING | 生成规则（D05含B02-02宏观数据契约）、渲染契约、验证记录、状态及任务 |
 | 美术生产 | D03/D09/D15/D21、素材目录、相关样本/工具；后续需求及验收台账 | 确认前仅本地；批准后归档实际素材、证据、验收及来源，状态/任务同步 |
 | 服务端、多人、持久化 | D10/D11/D12/D13/D14/D16/D24/D25/D28；后续协议/内容Schema | 相关契约、测试与验证、状态/任务 |
 | AI接入 | D24–27/D10/D13；后续公共协议 | D27与公共协议、测试/权限证据、状态及任务 |
