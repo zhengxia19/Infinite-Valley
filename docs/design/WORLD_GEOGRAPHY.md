@@ -56,3 +56,5 @@
 HE-B01/B03需取得H/E/R实际样本/清单、来源/hash、真实解码/方向/通道/值域/接缝验证，再对照原生成器同seed与固定profile，验证宏观/局部地貌、正负Region、出生可达、内存/缓存、实际渲染。B02-03–08细化契约，G3实现实测，用户确认前不正式采用。正式尺度/分片及有限源融合不在本任务锁定；实际获取受阻不阻塞后续文档设计，但阻塞真实适配和正式采用。
 
 
+
+**2026-12-01 联网复查更新：** GitHub研究CI已取得H/R manifest及sources JSON（HTTP 200、长度/hash见[实际验证](../validation/OPEN_WORLD_01.md)），四个旧PNG地址HTTP 404；这更新上方历史访问结果，不代表全部数据失效。优先依据真实manifest路径检查；仅缺失层核实同源数据，H另备选[ETOPO 2022 60秒全球GeoTIFF](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/)，实际米制高程不等同原H灰度，未正式采用。

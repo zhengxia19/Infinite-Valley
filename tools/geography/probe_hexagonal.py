@@ -66,9 +66,68 @@ def self_test():
     print('5 synthetic inspection checks passed; no real PNG decoding')
 
 
+from urllib.parse import urljoin, urlsplit
+
+
+def declared_paths(value, manifest_url):
+    if isinstance(value, dict):
+        values = value.values()
+    elif isinstance(value, list):
+        values = value
+    elif isinstance(value, str) and value.lower().endswith('.png') and '{' not in value:
+        u = urljoin(BASE if value.startswith(('height/', 'hydrorivers/')) else manifest_url, value)
+        parsed = urlsplit(u)
+        return {u} if parsed.scheme == 'https' and parsed.netloc == 'hexagonal.earth' and parsed.path.startswith('/maps/') else set()
+    else:
+        return set()
+    return set().union(*(declared_paths(v, manifest_url) for v in values))
+
+
+def discover():
+    paths = set()
+    for path in ('height/manifest.json', 'hydrorivers/v2/manifest.json'):
+        url = BASE + path
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                obj = json.loads(r.read(1024 * 1024 + 1))
+            found = declared_paths(obj, url)
+            print(json.dumps({'manifest': path, 'declared_png_urls': sorted(found), 'encoding': obj.get('encoding'), 'overview_size': obj.get('overviewSize'), 'tile_size': obj.get('tileSize'), 'gutter': obj.get('gutter')}), flush=True)
+            paths.update(found)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({'manifest': path, 'error': str(exc)}), flush=True)
+    # Fixed public source URLs already documented in D05; only first 64 bytes.
+    candidates = [(u, 'png') for u in sorted(paths)[:32]] + [
+        ('https://datadownload-production.s3.dualstack.us-east-1.amazonaws.com/Holdridge_Life_Zones.zip', 'zip'),
+        ('https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_as_shp.zip', 'zip'),
+        ('https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif', 'tiff'),
+    ]
+    def sample(candidate):
+        url, kind = candidate
+        out = {'url': url, 'kind': kind}
+        try:
+            req = urllib.request.Request(url, headers={'Range': 'bytes=0-63', 'User-Agent': 'Infinite-Valley research probe/1'})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                data = r.read(64)
+                out.update(http=r.status, content_range=r.headers.get('Content-Range'), content_length=r.headers.get('Content-Length'), final_url=r.geturl(), bytes=len(data))
+            magic = {'png': (b'\x89PNG\r\n\x1a\n',), 'zip': (b'PK\x03\x04',), 'tiff': (b'II*\x00', b'MM\x00*', b'II+\x00', b'MM\x00+')}
+            out['signature_ok'] = data.startswith(magic[kind])
+            if kind == 'png' and out['signature_ok'] and len(data) >= 26:
+                out['width'], out['height'], out['bit_depth'], out['color_type'] = struct.unpack('>IIBB', data[16:26])
+        except urllib.error.HTTPError as exc:
+            out.update(http=exc.code, status='HTTP_ERROR')
+        except (OSError, ValueError) as exc:
+            out.update(status='ERROR', error=str(exc))
+        return out
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        for result in executor.map(sample, candidates):
+            print(json.dumps(result), flush=True)
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['--self-test']:
         self_test()
+    elif sys.argv[1:] == ['--discover']:
+        discover()
     elif not sys.argv[1:]:
         with ThreadPoolExecutor(max_workers=3) as executor:
             results = list(executor.map(probe, TARGETS))
@@ -76,4 +135,4 @@ if __name__ == '__main__':
             print(json.dumps(result, ensure_ascii=False), flush=True)
         sys.exit(0 if all(r['status'] in ('HEADER_OK', 'JSON_OK') for r in results) else 1)
     else:
-        sys.exit('usage: probe_hexagonal.py [--self-test]')
+        sys.exit('usage: probe_hexagonal.py [--self-test|--discover]')
