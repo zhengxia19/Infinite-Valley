@@ -1,0 +1,17 @@
+name: Geography research probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/geography/probe_hexagonal.py'
+      - '.github/workflows/geography-research.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/geography/probe_hexagonal.py --self-test
+      - run: python3 tools/geography/probe_hexagonal.py
