@@ -96,3 +96,7 @@ PERF01–07均未完整验收：PERF01有单次启动诊断，PERF06有缓存条
 
 ## B02-03 生成契约证据补记（2026-12-01）
 [D05世界生成执行契约](../design/WORLD_GENERATION.md)细化WORLD01–06与T02–05/T13/T15/T16/T20/T21/T29的生成身份、边界、AOI及恢复核查。原T01–29验收及状态不改。[CI 46591076477 / job 142448769870](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46591076477/job/142448769870)（0116c28）12/12原生测试通过、0失败，构建及单页素材浏览器回归成功；77ms栅格、673ms启动、29.8626FPS/p95 33.4ms短时headless。独立JavaScript复算仅核16个边界坐标、Seed哈希及候选尺度；具体碰撞样例与计算见[OPEN_WORLD_01](../validation/OPEN_WORLD_01.md)。无真实外部快照、双端golden、正式Region水系、权威AOI/SQLite/CLI或真机实测；不扩大通过范围。
+
+
+## B02-04 自然地形证据补记（2026-12-01）
+[D05](../design/WORLD_GENERATION.md)细化原T02–05/T08/T14/T15/T20及ART02/03/05的连续地形、水系端口、内部合法路径、湖岸、跨Region掩码/材质、逻辑碰撞及真实渲染核查。不变更T01–29原要求/状态。[CI 46594489896/job 142460112483](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46594489896/job/142460112483)（ba67b7b）12/12原生测试通过、0失败，构建和现有单页素材交互通过；72ms栅格、577ms启动、39.9401FPS/p95 33.4ms短时诊断。本轮独立合成有限图30 Seed、2520共边、1138有效端口水格带、1470路径检查0失败，只验证候选拓扑/直线端口，不是实际Region水网、曲线、正式地形或视觉通过。详见[OPEN_WORLD_01](../validation/OPEN_WORLD_01.md)。未本地重跑游戏测试，原正式状态不变。

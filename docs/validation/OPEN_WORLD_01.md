@@ -47,3 +47,19 @@
 - seedHash复算以2166136261初值，对NFC后encodeURIComponent还原UTF-8字节，Math.imul(h^byte,16777619)，最后>>>0；hello=0x4f9f2cab，e+组合重音与é均513665217。确定性探测研究字符串：state初值0x12345678，每轮依次state^=state<<13、state^=state>>>17、state^=state<<5，拼接research-与无符号8位十六进制；第120451次查得research-72520c1d、research-ae64d46d同hash 0x42446389=1111778185。该样例证明32位Seed hash不能当唯一世界身份，不证明正式功能失败；不更换现有hash或扩大正式Seed规格。
 - 计算2,000,001/(60P)，P=64/128/256覆盖宽度分别520.83359375°、260.416796875°、130.2083984375°，P64/128不能覆盖完整纬度范围；P256需参考纬度及halo验证，未正式选择。四个基础数组2+1+1+1B×1024=5120B/Chunk，25条=128000B，仅理论数组体积非内存实测。
 [D05](../design/WORLD_GENERATION.md)新增执行契约，原规则保留。以上非真实地图样本、独立Region、跨端golden、并发或权威生命周期测试，不改变正式T状态。B02-02外部数据获取受阻仍保留，本轮未重新请求。下一步B02-04自然地形契约。
+
+
+## B02-04 自然地形契约核查（2026-12-01）
+基线[ba67b7b](https://github.com/zhengxia19/Infinite-Valley/tree/ba67b7bc5a4c09843e5c07f5eae08dace6550f38)，实际generator.ts、terrain-stitch.mjs、asset-review-core.mjs、world.test.ts、asset-review.test.mjs、历史terrain_test.mjs与D05/D03/D06/D08/D25核查。最新[CI 46594489896/job 142460112483](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46594489896/job/142460112483)原始日志12/12测试、0失败，163源/199运行/18配准/2图集/48诊断区块，Vite8.4.0，Chromium及报告上传成功；栅格72ms、ready577ms、跨桥920.1188、occluded=1、errors=[]、39.9401FPS/p95 33.4ms（短时headless，不是正式性能）。未本地重跑。
+
+独立JavaScript合成有限拓扑诊断（非项目代码/正式算法）：30个整数Seed 0..29，每个7×7 Region，坐标x/y均-3..3；四邻接，试验mix(s,x,y,k): h=s^Math.imul(x,0x9e3779b1)^Math.imul(y,0x85ebca77)^k; h=Math.imul(h^(h>>>16),0x7feb352d); return (h^(h>>>15))>>>0。秩(mix(s,x,y,17)%8,x,y)，数值字典序；每点选择域内严格更小秩的最小邻居，否则无出边。各共边排序(a,b)，轴x或y；若任一端next指向另一端才启用端口，h=mix(s,a.x,a.y,轴x?101:103)，center=16+h%480，w=3+2*((h>>>12)%3)；端口记录有序key、轴、center/w、from/to、正法向。分别port(s,a,b)与port(s,b,a)独立计算JSON比较；两侧各自遍历k=0..511，abs(k-center)<=(w-1)/2生成直线跨边带索引，核对匹配、宽度与范围。每个点追踪next，检查不重复、秩严格下降；同高破平统计仅首边，终点统计仅起点无出边。
+| 合成核查 | 实际结果 |
+|---|---:|
+| 30 Seed×84条共边 | 2520 |
+| 有效端口及两侧水格带匹配 | 1138/1138 |
+| 30 Seed×49起点路径 | 1470 |
+| 起始同高破平 | 96 |
+| 无出边起点（合成终点） | 332 |
+| 最长路径步数 | 6 |
+| 失败 | 0 |
+此仅有限域候选秩/端口/直带算术，未实现真正Region内部水路、湖泊、曲线平滑、距离场、双端golden或真实自然地图，不证明无内陆断头河/可达性/画面效果。合成参数不锁定。实际原型A03仍是两诊断布局整图/分片98304像素一致，历史V3报告非本轮重跑。真实外部数据下载阻塞沿用B02-02记录，本轮未重试。不改变正式T/ART/PERF验收状态。下一项B02-05。

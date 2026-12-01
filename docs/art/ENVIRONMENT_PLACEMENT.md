@@ -45,3 +45,7 @@ V4离线对照图以硬编码ends数组估算道路终点，桥图按画布中�
 
 ## 五组母版原图归档（2026-11-27）
 五张完整母版已按原字节归档至 `assets/source/environment/approved_components_v1/masters/`：`terrain_ground.png`、`building_components.png`、`bridge_modules.png`、`trees_refined.png`、`fences_and_props.png`。逐文件SHA-256与字节数同交付包SHA256SUMS.txt及 `masters_manifest.json` 既有记录核验一致，推送后已从远端main的Git对象重新读取五张PNG逐字节复验SHA-256。未重新生成、裁切、压缩或重新编码，未使用Git LFS。剩余清单中"五张母版原文件入库"一项已完成；其余剩余项（自动配准隐藏面人工精修、全部资产与桥栏/冬季无叶枝条覆盖验证、真机触屏与D12性能预算、正式共享世界与服务器权威碰撞）状态不变。母版归档不等同D09/G3正式引擎门禁通过。
+
+
+## B02-04 自然地形与实际素材衔接（2026-12-01）
+[D05自然地形执行契约](../design/WORLD_GENERATION.md)细化区域水系共享端口、全球坐标裁切、岸线距离、湖/海轮廓、材质过渡与逻辑碰撞一致性。历史terrain-stitch.mjs七材质/2 Tile水深halo及当前asset-review-core.mjs十二材质/1 Tile材质halo与固定waterField分别为诊断实现；不能将旧候选路径、固定河曲或48×32布局等同正式Region水系/地形生成。正式自然水域与岸线由D05统一输入，B02-05路桥、B02-06资产映射、B02-07渲染接入，深浅水/纹理不改变权威flags；跨区对象唯一归属。保留既有批准组件及技术证据，未修改素材或实现新的拼接，ART02/03/05待正式场景与用户验收。
