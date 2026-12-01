@@ -39,7 +39,7 @@ ADR015（2026-12-01用户确认）限定当前为私人研究与测试，完整�
 | D02 | [docs/design/GAME_DESIGN.md](docs/design/GAME_DESIGN.md) | G1 | G1–G5 | D01/D03 | 总体体验、核心循环、首收切片与内容阶段；具体规则委托D05–08/D24–26 | 已存在 |
 | D03 | [DESIGN.md](DESIGN.md) | G1 | G1–G6 | D01/D19 | 视觉锚点、像素/人物规格、层与遮挡、ART01–05视觉要求；不登记实际批准结果 | 已存在 |
 | D04 | [docs/design/UX_AND_CONTROLS.md](docs/design/UX_AND_CONTROLS.md) | G1 | G1–G6 | D02/D03/D24–26 | 入口、HUD、操作、输入与反馈；身份/权限规则引用D24–26 | 已存在 |
-| D05 | [docs/design/WORLD_GENERATION.md](docs/design/WORLD_GENERATION.md) | G1 | G1–G6 | D02/D03/D25 | 世界生成总纲及四份权威子契约入口；种子、坐标、区域区块、地貌/村庄、出生与确定性；不定义客户端渲染实现 | 已存在 |
+| D05 | [docs/design/WORLD_GENERATION.md](docs/design/WORLD_GENERATION.md) | G1 | G1–G6 | D02/D03/D25 | 世界生成总纲及五份权威子契约入口；种子、坐标、区域区块、地貌/村庄、出生与确定性；不定义客户端渲染实现 | 已存在 |
 | D06 | [docs/design/GAMEPLAY_SYSTEMS.md](docs/design/GAMEPLAY_SYSTEMS.md) | G1 | G1–G6 | D02/D05/D24/D25；参照D07/D08/D27 | 体力、背包、采集、农业、建造、制作、经济状态转换；具体数值由D07负责 | 已存在 |
 | D07 | [docs/design/CONTENT_AND_BALANCE.md](docs/design/CONTENT_AND_BALANCE.md) | G1 | G1–G6 | D06 | 内容数量、ID目录、价格/成本/时间等设计初值与平衡原则；实现后数值真源为受控内容数据 | 已存在 |
 | D08 | [docs/design/NPC_AND_ECOLOGY.md](docs/design/NPC_AND_ECOLOGY.md) | G1 | G1–G6 | D05–07 | 商人、动物、野生生态、钓鱼、离屏与归属；遵循D25多人规则 | 已存在 |
@@ -63,9 +63,9 @@ ADR015（2026-12-01用户确认）限定当前为私人研究与测试，完整�
 | D26 | [docs/design/AGENT_GAMEPLAY.md](docs/design/AGENT_GAMEPLAY.md) | G1 | G1–G6 | D01/D02/D24/D25；参照D27 | 外部AI自主/接管模式、权限、控制权与可玩性要求；协议细节归D27 | 已存在 |
 | D27 | [docs/engineering/AGENT_API.md](docs/engineering/AGENT_API.md) | G2 | G2–G6 | D24–26/D10 | 同一权威命令接口、Agent SDK、MCP、Skill及配对授权；公共消息契约后续由协议专项维护 | 已存在 |
 | D28 | [docs/engineering/WORLD_ADMINISTRATION.md](docs/engineering/WORLD_ADMINISTRATION.md) | G2 | G2–G6 | D10/D11/D24/D25 | 管理员专属世界生命周期、CLI计划、epoch、管理操作及审计 | 已存在 |
-D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理预计56份；仍按真实发布实现编写。
+D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理预计57份；仍按真实发布实现编写。
 
-## 4. 治理、专项与验证文档（现存15份）
+## 4. 治理、专项与验证文档（现存16份）
 | 文件 | 适用阶段/批次 | 依据/关联 | 职责与权威边界 | 类型/状态 |
 |---|---|---|---|---|
 | `DOCUMENTATION_PLAN.md`（本文件） | 治理/全阶段 | D01/D15/D19/D17 | 文档职责、权威、依赖、适用阶段、存续状态的唯一索引 | 现行索引 |
@@ -83,6 +83,8 @@ D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理
 | [docs/design/WORLD_GENERATION_CORE.md](docs/design/WORLD_GENERATION_CORE.md) | B02-03/G3 | D05 | 生成身份、确定性、区块生命周期与恢复 | D05权威子契约；设计完成，实测待G3 |
 | [docs/design/WORLD_TERRAIN.md](docs/design/WORLD_TERRAIN.md) | B02-04/G3 | D05 | 自然地形、区域水系、湖岸及连续衔接 | D05权威子契约；设计完成，实测待G3 |
 | [docs/design/WORLD_SETTLEMENTS.md](docs/design/WORLD_SETTLEMENTS.md) | B02-05/G3 | D05/D06/D07/D08/D25 | 村庄、道路端口、建筑、桥水车、出生与公共通行 | D05权威子契约；设计完成，实测待G3 |
+
+| [docs/design/WORLD_MATERIALS.md](docs/design/WORLD_MATERIALS.md) | B02-06/G3 | D05/D03/D09、实际批准源 | 地形语义、批准纹理映射、自动拼接、道路地基与缺失处理 | D05权威子契约；设计完成，正式集成待G3 |
 
 既有素材目录内的批准历史与技术记录继续有效，B03将在不丢失原证据的情况下分离需求、库存和验收职责。B01-06已完成过时状态清理，B03-08仍需专项历史文档修正，不能据此宣称这些文档均已最新。
 
@@ -117,7 +119,7 @@ B02地图ADR只能记录已核实的研究范围、结果及决策状态，不�
 |---|---|---|
 | 任何任务 | D15、本索引、项目状态、D17、治理台账 | 实际对应专项、状态/任务与证据 |
 | 需求、玩法、内容 | D01/D02、D04–08、D24–26 | 权威设计、相应D13验收、D17；核心变更先用户确认与ADR |
-| 地图与渲染 | D03/D05/D09/D10/D12/D13、环境组合；[地图ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)及后续WORLD_RENDERING | D05总纲及按需读取的四份子契约、渲染契约、验证记录、状态及任务 |
+| 地图与渲染 | D03/D05/D09/D10/D12/D13、环境组合；[地图ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)及后续WORLD_RENDERING | D05总纲及按需读取的五份子契约、渲染契约、验证记录、状态及任务 |
 | 美术生产 | D03/D09/D15/D21、素材目录、相关样本/工具；后续需求及验收台账 | 确认前仅本地；批准后归档实际素材、证据、验收及来源，状态/任务同步 |
 | 服务端、多人、持久化 | D10/D11/D12/D13/D14/D16/D24/D25/D28；后续协议/内容Schema | 相关契约、测试与验证、状态/任务 |
 | AI接入 | D24–27/D10/D13；后续公共协议 | D27与公共协议、测试/权限证据、状态及任务 |
@@ -126,5 +128,5 @@ B02地图ADR只能记录已核实的研究范围、结果及决策状态，不�
 G3仍需先验证唯一世界、多人/AI同步、游客转换、并发冲突、权限、控制权、持久化与真实两场景；不得先堆全量内容。D03/D09正式样片用户验收、G3技术门禁及G6真机/负载/恢复/授权均未完成。性能/容量目标不是实测结果。
 
 ## 8. 存续统计及质量规则
-截至B02-05：51份现存Markdown（26份正式设计基线、15份治理/专项/验证含D05四份子契约、10份附属），5份尚待新增专项，治理完成预计56份。另有D22/D23两份G6延期文档不计入治理范围。原计划52份，按用户2026-12-01处理D05膨胀指示新增四份子契约，不增加D编号、治理任务或游戏范围。历史初始44份，加治理台账1份、PROJECT_STATUS.md及ADR014各1份、D05子契约4份。LICENSE、JSON、Manifest、PNG、ZIP、HTML、脚本及实际测试报告不计入Markdown文档数。
+截至B02-06：52份现存Markdown（26份正式设计基线、16份治理/专项/验证含D05五份子契约、10份附属），5份尚待新增专项，治理完成预计57份。另有D22/D23两份G6延期文档不计入治理范围。原计划52份，按用户处理D05膨胀指示B02-05新增四份子契约，B02-06地形素材映射另设第五份；不增加D编号、治理任务或游戏范围。历史初始44份，加治理台账1份、PROJECT_STATUS.md及ADR014各1份、D05子契约5份。LICENSE、JSON、Manifest、PNG、ZIP、HTML、脚本及实际测试报告不计入Markdown文档数。
 用户确认优先；文件名英文、正文中文；稳定任务/测试/需求/决策编号，实际运行证据为完成依据。禁止复制未经授权参考图片，原始两组主参考图未完整归档，建筑不得使用此前独立参考。已批准素材不可擅自替换，未确认素材不可提交（含候选）；新素材实际Phaser完整交互场景验收。截图只可作为内部证据。每次修改提交并回读。后续新增/迁移/删除文档须同步本索引、任务台账和状态；B05进一步完成全仓追溯与最终一致性验收。B01-10已完成第一批状态一致性验收，后续B02–B05继续细化专项及全仓最终审查。

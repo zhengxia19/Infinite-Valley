@@ -64,3 +64,7 @@ masters_v1 = assets/source/environment/masters_v1；environment_v1 = assets/cand
 
 ## 五组母版原图归档（2026-11-27）
 五张用户视觉确认的完整母版PNG已按原字节无损归档至 `assets/source/environment/approved_components_v1/masters/`：`terrain_ground.png`、`building_components.png`、`bridge_modules.png`、`trees_refined.png`、`fences_and_props.png`。逐文件SHA-256与字节数同交付包SHA256SUMS.txt及 `masters_manifest.json` 既有记录逐一核验一致，树木使用已确认重制版（生成ID b0e623c8-694c-4c35-8452-cf13626505dd），未纳入未确认初版树木。未重新生成、裁切、压缩或重新编码，未使用Git LFS；163个裁切组件（components.zip）归档保持不变。母版归档完成不等同D09/G3正式引擎门禁通过：配准与透明边缘精修、地形接缝、实际Phaser场景验收、真实角色通行碰撞遮挡及真机性能仍未完成。
+
+## B02-06 地表映射核对（2026-12-01）
+
+实际批准HTML原Git blob内163源ID，64个陆地32×32、8bit RGBA PNG头已核，10组各6变体、foundation4；现行build使用原V3 water_deep/water_shallow，ZIP内water不是现行水面来源。逐材质ID、语义、覆盖及缺失见[D05材质契约](../design/WORLD_MATERIALS.md)；B03负责完整逐资产库存、确认/集成/验收台账。此次未解码源图全像素、未复算ZIP/母版SHA，未生成/替换素材，不扩大用户确认范围。

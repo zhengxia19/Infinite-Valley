@@ -28,11 +28,11 @@
 | 批次 | 任务数量 | 前置 | 优先级 | 状态 |
 |---|---:|---|---|---|
 | B01 状态同步与规范治理 | 10 | 无 | P0 | DONE（10/10） |
-| B02 地图与世界渲染设计 | 8 | B01 | P0 | PARTIAL（5/8） |
+| B02 地图与世界渲染设计 | 8 | B01 | P0 | PARTIAL（6/8） |
 | B03 美术需求与验收体系 | 9 | B01/B02 | P0 | TODO |
 | B04 游戏功能与技术契约 | 12 | B01–B03 | P1 | TODO |
 | B05 文档质量与追溯机制 | 7 | B01–B04 | P1 | TODO |
-合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。B02-05按用户处理D05膨胀要求拆分四份权威子契约，实际目标由52调整为56份，任务仍46项；5份原计划专项仍待建。计划首次入库时46项尚未开始；当前 B01全部10项及B02-01至05已完成，31项待实施，具体见第12节。
+合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。B02-05按用户处理D05膨胀要求拆分四份权威子契约，实际目标由52调整为56份；B02-06另设地形素材映射子契约，当前目标57份，任务仍46项；5份原计划专项仍待建。计划首次入库时46项尚未开始；当前 B01全部10项及B02-01至06已完成，30项待实施，具体见第12节。
 
 ## 3. B01：文档状态同步与规范治理（P0）
 目标：建立唯一可信当前状态，消除失效描述，统一开发、提交及验收规则。
@@ -61,7 +61,7 @@
 | B02-03 | DONE | 世界生成契约 | [D05执行契约](design/WORLD_GENERATION.md)明确生成身份、全局坐标、确定性、Region/Chunk生命周期、快照及恢复边界；见第12节 |
 | B02-04 | DONE | 自然地形 | [D05自然地形契约](design/WORLD_GENERATION.md)细化五群系、水系共边/内部规划、湖岸及连续衔接；见第12节 |
 | B02-05 | DONE | 村庄与道路 | [D05村庄道路子契约](design/WORLD_SETTLEMENTS.md)：选址、五模板、共享道路、桥/水车、出生交易与保护；D05拆分四子契约，实际实现待G3 |
-| B02-06 | TODO | 地形与素材映射 | 地形分类、自动拼接、纹理变体、缺失处理 |
+| B02-06 | DONE | 地形与素材映射 | [D05材质子契约](design/WORLD_MATERIALS.md)明确批准纹理ID、逻辑/视觉边界、掩码/过渡、变体、缺失处理及正式验收；实际集成待G3 |
 | B02-07 | TODO | 世界渲染契约 | 相机、层、锚点、碰撞、遮挡、跨区块实体及资源生命周期 |
 | B02-08 | TODO | 集成与验收规划 | 两种预览向统一渲染演进的任务、接口、测试 |
 文档：新增 docs/decisions/ADR-014-HEXAGONAL_EARTH.md、docs/engineering/WORLD_RENDERING.md；更新 docs/design/WORLD_GENERATION.md、docs/engineering/ARCHITECTURE.md、PERFORMANCE.md、TEST_AND_ACCEPTANCE.md、docs/art/ENVIRONMENT_PLACEMENT.md、docs/REFERENCES.md、DESIGN.md、docs/ROADMAP.md、docs/decisions/README.md、docs/validation/OPEN_WORLD_01.md。
@@ -162,6 +162,7 @@ S0 需求登记；S1 候选原稿（本地）；S2 技术处理；S3 实际浏�
 | docs/design/WORLD_GENERATION_CORE.md | 新增D05子契约 | 2 |
 | docs/design/WORLD_TERRAIN.md | 新增D05子契约 | 2 |
 | docs/design/WORLD_SETTLEMENTS.md | 新增D05子契约 | 2 |
+| docs/design/WORLD_MATERIALS.md | 新增D05子契约 | 2 |
 | docs/design/GAMEPLAY_SYSTEMS.md | 重点完善 | 4 |
 | docs/design/CONTENT_AND_BALANCE.md | 核查修正 | 4 |
 | docs/design/NPC_AND_ECOLOGY.md | 完善 | 4 |
@@ -200,7 +201,7 @@ S0 需求登记；S1 候选原稿（本地）；S2 技术处理；S3 实际浏�
 | tools/art/placement_v2/README.md | 核对历史实施范围 | 3 |
 | tools/art/placement_v3/README.md | 核对遮挡和拼接验证 | 3 |
 
-LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共55份（44既有+7原计划新增+4 D05子契约）；本文件为额外的实施台账。
+LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共56份（44既有+7原计划新增+5 D05子契约）；本文件为额外的实施台账。
 
 ## 9. 权威文档关系（目标）
 | 信息 | 权威文档 |
@@ -208,7 +209,7 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 | 用户确认范围 | PRODUCT_VISION.md |
 | 总体设计 | GAME_DESIGN.md |
 | 玩法 | GAMEPLAY_SYSTEMS.md 及对应专项 |
-| 世界生成 | WORLD_GENERATION.md 总纲及其四份权威子契约 |
+| 世界生成 | WORLD_GENERATION.md 总纲及其五份权威子契约 |
 | 美术视觉 | DESIGN.md |
 | 素材生产 | ASSET_PIPELINE.md |
 | 素材需求、实际库存、验收 | ASSET_REQUIREMENTS.md、ASSET_CATALOG.md、ASSET_ACCEPTANCE.md 分别负责 |
@@ -256,7 +257,7 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 ## 12. 执行记录
 - 2026-12-01：按用户要求将5批46项任务及文档变更范围保存入库；仅创建本计划并增加文档索引入口，不开始 B01–B05。原审查未重跑全部测试或逐文件验证素材，历史结论须在对应任务核实。
 - 2026-12-01：回读原基线 Git 树，确认实际44份既有 Markdown，原统计漏计 DOCUMENTATION_PLAN.md；矩阵覆盖全部44份既有文档及7份计划新增，无重复或遗漏。本实施台账另计。
-- 下一任务：B02-06。B02-05村庄道路与D05拆分完成；正式水网、道路、真实快照及渲染仍待G3验证，保留HE-B01/B03。
+- 下一任务：B02-07。B02-06地形素材映射契约完成；正式世界渲染/水网/道路/真实快照仍待G3验证，保留HE-B01/B03。
 
 
 ### B01-01 基线核查证据（2026-12-01）
@@ -375,3 +376,10 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 - 交付：[D05总纲](design/WORLD_GENERATION.md)保留原基础规则、原三个标题锚点及专题入口；B02-02/03/04原完整正文逐字迁入[WORLD_GEOGRAPHY.md](design/WORLD_GEOGRAPHY.md)、[WORLD_GENERATION_CORE.md](design/WORLD_GENERATION_CORE.md)、[WORLD_TERRAIN.md](design/WORLD_TERRAIN.md)；新增[村庄道路](design/WORLD_SETTLEMENTS.md)作为第四子契约，按职责限定选址/有限halo仲裁、跨Region道路端口、桥/水车、出生及交易点BFS、保护和失败语义。候选算法、阈值、距离度量、正式数据编码/素材映射待G3/B02-06/07，不改变核心设计。历史证据保持；不增加D编号或任务，实际51份Markdown，预计56份（原52+4），5份原计划专项仍待建。
 - 核查：30 Seed×5×5 合成Region，1200条共边正反复算、1371对重叠候选、152个胜出候选、30次逆序胜者集合比对，另5个固定栅格BFS（连续桥面:可达；断桥:不可达；无桥:不可达；入口阻断:不可达；桥入口阻断:不可达），0失败。仅独立合成候选模型；[验证记录](validation/OPEN_WORLD_01.md)列出方法及局限。固定基线CI 46601275295/job 142482799143 已成功，未本地重跑。真实外部快照未取得，未重试；真实Region路网、完整出生/交易与权威碰撞待实施。
 - 验收：原21项G任务、29项T要求及状态不改变；仅Markdown变更。文档15/46、B02 5/8；下一项B02-06。无新的已锁定正式技术选型或需立即确认事项；未改源码、素材、数据、配置、LICENSE。提交由本段Git历史回溯。
+
+### B02-06 地形与素材映射（2026-12-01）
+
+- 状态：DONE（文档契约）；固定基线 [a7a49ce](https://github.com/zhengxia19/Infinite-Valley/tree/a7a49ce456a8744d1c2ef3c103804f3bf2f6eeee)。读取D05自然地形/村庄道路/D03/D06/D09、generator.ts、asset-review-core.mjs、terrain-stitch.mjs、实际构建/归档/图集/测试、批准HTML原Git blob及母版清单；不更换素材、生成算法或设计规则。
+- 交付：[D05 WORLD_MATERIALS](design/WORLD_MATERIALS.md)第五权威子契约，具体批准源ID、11陆地材质64纹理、实际V3深浅水、6逻辑Terrain/5群系/12渲染键区分、8邻接47合法mask、四格全局混合及变体、跨区halo、河岸/道路/地基、季节及缺失策略、验收/交接；不把未批准候选或历史布局当正式实现。D05总纲仅增加导航；实际52份Markdown、预计57份，5份原专项待建，D编号及46项任务不增。
+- 核查：163个源ID、64个陆地PNG头（32×32、8bit RGBA）；256种原始邻域mask规范化为47种合法mask；518400组12材质四格权重组合（含水，5×5权重网格）归一且非负；49152个合成像素整图/分片一致，0失败。独立数学/PNG头检查，未解码实际纹理或复算ZIP/母版SHA。基线[CI 46607026138/job 142502285194](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46607026138/job/142502285194)已成功，步骤状态核实，未本地重跑或读取详细日志。实际Region拼接、权威材质Delta、全部季节/耕地/水动画与视觉/真机待G3及对应功能阶段；外部数据阻塞未重试。
+- 验收：原21项G任务/依赖、29项T要求及状态不变，仅Markdown；文档16/46、B02 6/8，下一项B02-07。无新增正式选型或需立即确认事项，不改源码、素材、数据、配置、LICENSE。提交由本段Git历史回溯。

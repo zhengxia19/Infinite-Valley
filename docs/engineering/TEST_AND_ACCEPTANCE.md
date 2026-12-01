@@ -104,3 +104,7 @@ PERF01–07均未完整验收：PERF01有单次启动诊断，PERF06有缓存条
 ## B02-05 村庄道路契约补记（2026-12-01）
 
 [D05村庄道路](../design/WORLD_SETTLEMENTS.md)细化WORLD01–06/ECO01/T02–05/T08/T14/T15/T20/T22/ART01–05，原T01–29状态与门禁不改。30 Seed×5×5 合成Region，1200条共边正反复算、1371对重叠候选、152个胜出候选、30次逆序胜者集合比对，另5个固定栅格BFS（连续桥面:可达；断桥:不可达；无桥:不可达；入口阻断:不可达；桥入口阻断:不可达），0失败。独立合成端口/冲突/BFS算术非正式生成测试；固定基线[CI 46601275295](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46601275295)步骤成功，未本地重跑。实际Region道路、五模板生成、完整出生资源交易、桥水车脚底碰撞、公共领地保护及统一Phaser仍待G3。证据见[OPEN_WORLD_01](../validation/OPEN_WORLD_01.md)。
+
+## B02-06 地形素材映射契约补记（2026-12-01）
+
+[D05材质](../design/WORLD_MATERIALS.md)细化WORLD01–06/T02–05/T07/T08/T14/T15/T20及ART01–05；原T01–29要求和状态不改。163个源ID、64个陆地PNG头（32×32、8bit RGBA）；256种原始邻域mask规范化为47种合法mask；518400组12材质四格权重组合（含水，5×5权重网格）归一且非负；49152个合成像素整图/分片一致，0失败。仅独立合成/PNG头核查；固定基线[CI 46607026138](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46607026138)步骤成功，未本地重跑。实际批准纹理全面覆盖、跨Region自动拼接、权威Delta/碰撞、季节/水动画、统一Phaser及真机/用户验收仍待G3与相应功能阶段。[验证记录](../validation/OPEN_WORLD_01.md)。
