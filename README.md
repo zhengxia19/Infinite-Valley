@@ -63,7 +63,7 @@ npm run dev
 
 正式多人服务端、测试数据库、完整e2e/负载脚本尚未建立。当前CI另行安装Playwright 1.56.1及Chromium并执行实际浏览器素材预览测试，详见 [工作流](.github/workflows/world-prototype.yml)。dist/是客户端原型构建，不是完整共享在线游戏部署。
 
-最近一次核实的CI（2026-12-01 UTC，[46577654268 / job 142404073989](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46577654268/job/142404073989)，对应 [673a3e2](https://github.com/zhengxia19/Infinite-Valley/commit/673a3e2191eba2b529abe7ee91a06c8c82ae254a)）：12项原生测试全部通过，0失败；依赖安装、资产构建、类型检查、Vite生产构建、Chromium交互及报告上传成功。浏览器测试为隔离素材预览，不能据此声称根路径探索的全部交互已端到端覆盖。33.1568 FPS、p95帧间隔33.4ms仅是短时headless runner测量；真实PC/手机、正式多人、持久化、AI及容量仍未验收。最新现况与完整证据见 [PROJECT_STATUS.md](docs/PROJECT_STATUS.md)。
+B01-05核实的CI快照（2026-12-01 UTC，[46577654268 / job 142404073989](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46577654268/job/142404073989)，对应 [673a3e2](https://github.com/zhengxia19/Infinite-Valley/commit/673a3e2191eba2b529abe7ee91a06c8c82ae254a)）：12项原生测试全部通过，0失败；依赖安装、资产构建、类型检查、Vite生产构建、Chromium交互及报告上传成功。浏览器测试为隔离素材预览，不能据此声称根路径探索的全部交互已端到端覆盖。33.1568 FPS、p95帧间隔33.4ms仅是短时headless runner测量；真实PC/手机、正式多人、持久化、AI及容量仍未验收。最新现况与完整证据见 [PROJECT_STATUS.md](docs/PROJECT_STATUS.md)。
 
 ## 5. 文档导航
 
@@ -76,7 +76,7 @@ npm run dev
 | 实际验证及发布条件 | [地表实施记录](docs/validation/OPEN_WORLD_01.md)、[测试与验收](docs/engineering/TEST_AND_ACCEPTANCE.md)、[性能预算](docs/engineering/PERFORMANCE.md)、[部署方案](docs/engineering/DEPLOYMENT.md) |
 | 接续开发 | [AGENTS.md](AGENTS.md)、[文档索引](DOCUMENTATION_PLAN.md)、[当前状态](docs/PROJECT_STATUS.md)、[路线图](docs/ROADMAP.md)、[文档治理台账](docs/DOCUMENTATION_UPGRADE_PLAN.md) |
 
-Agent接手前先读AGENTS.md及上述接续开发入口，按既定依赖实施，用户确认事项优先，不自行更改核心设计，不提交未确认素材；实际修改均须提交并回读验证。当前部分专项文档仍有历史过时描述，按治理台账逐项修正，不能把计划、历史候选和旧环境阻塞当作当前实现状态。
+Agent接手前先读AGENTS.md及上述接续开发入口，按既定依赖实施，用户确认事项优先，不自行更改核心设计，不提交未确认素材；实际修改均须提交并回读验证。历史状态描述已在B01-06清理，仍须按治理台账完善专项契约、测试与许可，不能把计划、历史候选和旧环境阻塞当作当前实现状态。
 
 ## 6. 许可与来源
 

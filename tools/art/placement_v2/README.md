@@ -1,4 +1,7 @@
 # 地图组合 V2 · 区域级离线原型
+
+**2026-12-01历史范围提示**：本V2离线原型仅记载当时实际执行范围。后续V3及approved_components_v1已实现局部Phaser诊断，不能追溯宣称V2样片已获批准，也未完成正式世界跨区块渲染。离线SVG不能用作用户验收交付。见 [环境组合](../../../docs/art/ENVIRONMENT_PLACEMENT.md)。
+
 保留 32px 网格和已批准 PNG，不替换正式生成器、不改变唯一共享世界。生成实际源图嵌入的 SVG 景观；不使用生成式整景代替。
 ## 执行
 `node tools/art/placement_v2/compose.mjs . /tmp/iv-placement-v2 2701`；`node tools/art/placement_v2/test.mjs`。不需要新增 npm 依赖。浏览器打开输出 SVG。节点桥接沿实际桥面多边形像素路径，陆地网格通过经过干地的连接段接到入口；不把整块水格直接打开。

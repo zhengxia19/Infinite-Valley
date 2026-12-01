@@ -1,4 +1,7 @@
 # 地图组合机制 V1：离线诊断样片
+
+**2026-12-01历史范围提示**：本V1离线诊断当时的PNG/几何结果保持。后续V2/V3及approved_components_v1实际Phaser诊断已完成部分几何、拼接、遮挡与通行验证，不把后续结果混入V1固定布局；真机、正式生成世界和完整视觉门禁未完成。见 [环境组合](../../../docs/art/ENVIRONMENT_PLACEMENT.md)。
+
 用户要求修复桥梁、建筑与道路的组合关系。本批未修改任何已批准美术 PNG，也没有增加素材类型。以32px地形、48×64人物、既有源图和V1候选树木/木屋等做真实离线合成，不以AI生成整景代替。
 ## 运行
 从仓库根目录：python tools/art/placement_v1/compose_placement.py . /tmp/iv-placement 2701

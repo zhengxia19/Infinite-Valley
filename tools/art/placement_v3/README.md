@@ -1,5 +1,8 @@
 # Placement V3 — 独立遮挡与多材质自动拼接
 
+**2026-12-01历史范围提示**：下述V3离线测试及派生PNG仍按原范围记录。terrain-stitch.mjs后来参与approved_components_v1运行素材构建，实际隔离Phaser预览加载生成地形及批准组件；不等同V3派生候选全部获批，亦不代表已接入正式程序化世界。见 [环境组合](../../../docs/art/ENVIRONMENT_PLACEMENT.md)。
+
+
 ## 独立遮挡
 - 派生素材：`assets/derived/environment_layers_v1`，13 种实体、30 张透明 PNG，保留源素材尺寸和锚点；104823 个可见 RGBA 像素逐像素无损分配。
 - 建筑 base/roof，树 trunk/canopy，桥 back_rail/deck/front_rail。真实 PNG 顺序合成，无运行时裁切。桥上人物在前后栏杆之间。
