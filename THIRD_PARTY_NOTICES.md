@@ -52,7 +52,7 @@ v2.0 · 2026-12-01 · B01-09 许可与来源审计基线。审查对象：[main 
 | C-L03 | [png.mjs](tools/art/placement_v3/png.mjs) 自含Base64、PNG、CRC、Adler、DEFLATE/Huffman/LZ77；无外部import及具体代码出处 | PENDING_AUDIT：标准算法/常数不能据此认定某开源实现被复制或完全原创；补编写记录/改编来源与许可。实际构建还使用Node zlib |
 | C-L04 | [archive.mjs](tools/art/approved_components_v1/archive.mjs)、[atlas.mjs](tools/art/approved_components_v1/atlas.mjs)、其他本地测试/美术工具及[已确认HTML](tools/art/approved_components_v1/approved_review.html) | RECORDED/PENDING_AUDIT：当前import/脚本引用及原有归档证据已核；未发现另一个声明引入的外部库，仍需补生成/作者记录及代码复用证据；HTML内嵌PNG来源见第5节 |
 | C-L05 | [参考研究D18](docs/REFERENCES.md)、[素材选型历史](docs/art/ASSET_SELECTION.md) | REFERENCE_ONLY：Red Blob、Mapgen4、Luanti、Farmhand、LPC等参考不构成复制授权；没有实际引入这些库/图片的明确证据，不标已许可；若后续复用先锁上游commit与逐文件许可 |
-无噪声npm包、其他引擎、服务端/AI SDK的实际引入证据。Vitest、Colyseus、SQLite驱动、Argon2id库、MCP SDK、Hexagonal Earth为尚未引入或研究候选；B02/G3/B04落实具体版本后审计，不提前选型或许可承诺。
+无噪声npm包、其他引擎、服务端/AI SDK的实际引入证据。Vitest、Colyseus、SQLite驱动、Argon2id库、MCP SDK、Hexagonal Earth为尚未引入或研究候选（B02-01研究核查见[ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)）；B02/G3/B04落实具体版本后审计，不提前选型或许可承诺。
 
 ## 5. AI生成素材及衍生资源来源台账
 实际树160个独立PNG（含候选/预览/正式来源）+1个组件ZIP+批准HTML；另3个JPG及4个SVG诊断预览，不等于正式资产数量。未见独立字体/音频文件（不据此保证不存在内嵌内容或默认系统字体授权问题）。以下批次路径、清单及用户确认来源已核；本轮未逐PNG下载重算SHA、未重新生成或修改素材。逐资产ID与技术验收由B03完成。
@@ -87,3 +87,7 @@ v2.0 · 2026-12-01 · B01-09 许可与来源审计基线。审查对象：[main 
 ## 7. 后续登记及发布检查
 每个真实引入项持续登记资源ID、实际文件路径、上游URL、版本/commit及hash、作者/权利人、SPDX或自定义条款、实际原始许可及NOTICE路径、修改说明、用途/运行或开发范围、再分发/署名义务、核查日期、证据链接、未解决事项及责任任务。AI资产附生成工具、生成ID/日期、适用服务条款、输入来源及权利、原稿/组件hash与处理记录、用户确认范围。新未确认素材不得提交任何分支（见[AGENTS.md](AGENTS.md)、[D09](docs/art/ASSET_PIPELINE.md)）。
 发布前依据[D13](docs/engineering/TEST_AND_ACCEPTANCE.md)、[D17](docs/ROADMAP.md)实际生成许可报告并对照实际发布包，检查直接/传递/捆绑/平台依赖、源代码与生成内容、所有素材、字体/音频及服务器部署分发边界，保留必要许可原文与署名、处理不兼容及缺证。G6最终复核不以本页完成代替。B01-09仅修改审计文档及相关状态/任务记录；LICENSE、源码、素材、配置、依赖、Manifest和Atlas不变。
+
+
+## B02-01 地图来源许可补记（2026-12-01）
+[ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)提供真实来源、公开条款和阻塞证据，归入LIC-06（不新建缺口编号）。官网原创CC BY 4.0声明不覆盖第三方数据，实际源码/许可证文件404；UNEP-WCMC Holdridge限制商业及再分发（未见额外授权），HydroRIVERS v1允许商业使用但限制独立再分发且衍生产品须满足保护性许可和署名要求；Natural Earth公有领域，NOAA及NASA/GEBCO需按具体文件核对。当前未导入任何外部代码/栅格，不声称地图数据许可通过；B02-02继续核实可用数据及合法发布边界，实质性选型变化须用户确认。LIC-06仍PENDING_AUDIT。

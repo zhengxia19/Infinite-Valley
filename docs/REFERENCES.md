@@ -1,6 +1,6 @@
 # 参考研究 D18
 
-**2026-12-01现况**：Phaser/TypeScript/Vite已进入原型依赖，Playwright用于CI；其他研究链接不自动构成代码、美术引入或许可证据。实际依赖及生成资产登记见 [D21](../THIRD_PARTY_NOTICES.md)；B02另核实地图数据研究，不在此处提前认定外部地图集成。下文保留2026-11-27研究记录。
+**2026-12-01现况**：Phaser/TypeScript/Vite已进入原型依赖，Playwright用于CI；其他研究链接不自动构成代码、美术引入或许可证据。实际依赖及生成资产登记见 [D21](../THIRD_PARTY_NOTICES.md)；B02-01已归档地图数据研究，未引入外部地图。下文保留2026-11-27研究记录。
 
 v2.0 · 2026-11-27 · 历史资料级研究；下述复用判断仅针对本轮研究候选，不是当前依赖库存。
 
@@ -31,3 +31,6 @@ v2.0 · 2026-11-27 · 历史资料级研究；下述复用判断仅针对本轮�
 | [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) / [SQLite backup](https://sqlite.org/backup.html) | 密码哈希与在线备份；实现选库待验证 |
 | [MCP specification](https://modelcontextprotocol.io/specification/) | 本地工具schema及stdio接入；外部AI真实验证待办 |
 本轮已复核Luanti区块/生成/持久化及Colyseus房间/状态公开文档；其他为前轮参考入口。未进行源码复用、依赖锁版或负载验证。
+
+## Hexagonal Earth 研究补记（B02-01，2026-12-01）
+见 [ADR-014](decisions/ADR-014-HEXAGONAL_EARTH.md)。[官网](https://hexagonal.earth/)及[来源元数据](https://hexagonal.earth/maps/sources.json)可读；[官网指向的源码](https://github.com/alexvansande/hexagonal-world)和LICENSE网页及仓库API返回404，容器DNS失败重现，实际栅格未下载。独立来源包括Natural Earth、NOAA、NASA/GEBCO、Holdridge/UNEP-WCMC与HydroRIVERS，分别审查许可；其中Holdridge商业/再分发限制与HydroSHEDS v1独立再分发限制不能由官网CC BY 4.0声明覆盖。仅宏观约束研究，不采用六角网格或复制外部美术；原始许可及后续门禁见ADR014与D21。
