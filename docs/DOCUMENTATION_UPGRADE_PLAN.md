@@ -28,11 +28,11 @@
 | 批次 | 任务数量 | 前置 | 优先级 | 状态 |
 |---|---:|---|---|---|
 | B01 状态同步与规范治理 | 10 | 无 | P0 | DONE（10/10） |
-| B02 地图与世界渲染设计 | 8 | B01 | P0 | PARTIAL（4/8） |
+| B02 地图与世界渲染设计 | 8 | B01 | P0 | PARTIAL（5/8） |
 | B03 美术需求与验收体系 | 9 | B01/B02 | P0 | TODO |
 | B04 游戏功能与技术契约 | 12 | B01–B03 | P1 | TODO |
 | B05 文档质量与追溯机制 | 7 | B01–B04 | P1 | TODO |
-合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。计划首次入库时46项尚未开始；当前 B01全部10项及B02-01至04已完成，32项待实施，具体见第12节。
+合计 46 项任务，初始审查对象为原基线的 44 份 Markdown 文档（26 份正式设计基线、1 份文档规划索引、6 份美术专项、1 份独立验证、10 份附属说明）；计划另增 7 份专项文档。本计划文件自身额外计 1 份，若范围不变，最终合计 52 份 Markdown（不含未来 G6 文档、LICENSE、JSON、源码）。既有 D01–D28 编号保持稳定。B02-05按用户处理D05膨胀要求拆分四份权威子契约，实际目标由52调整为56份，任务仍46项；5份原计划专项仍待建。计划首次入库时46项尚未开始；当前 B01全部10项及B02-01至05已完成，31项待实施，具体见第12节。
 
 ## 3. B01：文档状态同步与规范治理（P0）
 目标：建立唯一可信当前状态，消除失效描述，统一开发、提交及验收规则。
@@ -60,7 +60,7 @@
 | B02-02 | DONE | 宏观地理数据契约 | [D05](design/WORLD_GENERATION.md)研究数据接口、来源、坐标/尺度、格式、快照、缓存及失败处理；真实获取仍受阻，详见第12节 |
 | B02-03 | DONE | 世界生成契约 | [D05执行契约](design/WORLD_GENERATION.md)明确生成身份、全局坐标、确定性、Region/Chunk生命周期、快照及恢复边界；见第12节 |
 | B02-04 | DONE | 自然地形 | [D05自然地形契约](design/WORLD_GENERATION.md)细化五群系、水系共边/内部规划、湖岸及连续衔接；见第12节 |
-| B02-05 | TODO | 村庄与道路 | 建筑选址、道路连接、桥梁、水车、出生点可达性 |
+| B02-05 | DONE | 村庄与道路 | [D05村庄道路子契约](design/WORLD_SETTLEMENTS.md)：选址、五模板、共享道路、桥/水车、出生交易与保护；D05拆分四子契约，实际实现待G3 |
 | B02-06 | TODO | 地形与素材映射 | 地形分类、自动拼接、纹理变体、缺失处理 |
 | B02-07 | TODO | 世界渲染契约 | 相机、层、锚点、碰撞、遮挡、跨区块实体及资源生命周期 |
 | B02-08 | TODO | 集成与验收规划 | 两种预览向统一渲染演进的任务、接口、测试 |
@@ -157,7 +157,11 @@ S0 需求登记；S1 候选原稿（本地）；S2 技术处理；S3 实际浏�
 | docs/validation/OPEN_WORLD_01.md | 更新 | 1/2/5 |
 | docs/design/PRODUCT_VISION.md | 核对完善 | 4 |
 | docs/design/GAME_DESIGN.md | 完善 | 4 |
-| docs/design/WORLD_GENERATION.md | 重点完善 | 2 |
+| docs/design/WORLD_GENERATION.md | 总纲及子契约入口 | 2 |
+| docs/design/WORLD_GEOGRAPHY.md | 新增D05子契约 | 2 |
+| docs/design/WORLD_GENERATION_CORE.md | 新增D05子契约 | 2 |
+| docs/design/WORLD_TERRAIN.md | 新增D05子契约 | 2 |
+| docs/design/WORLD_SETTLEMENTS.md | 新增D05子契约 | 2 |
 | docs/design/GAMEPLAY_SYSTEMS.md | 重点完善 | 4 |
 | docs/design/CONTENT_AND_BALANCE.md | 核查修正 | 4 |
 | docs/design/NPC_AND_ECOLOGY.md | 完善 | 4 |
@@ -196,7 +200,7 @@ S0 需求登记；S1 候选原稿（本地）；S2 技术处理；S3 实际浏�
 | tools/art/placement_v2/README.md | 核对历史实施范围 | 3 |
 | tools/art/placement_v3/README.md | 核对遮挡和拼接验证 | 3 |
 
-LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共51份（44既有+7计划新增）；本文件为额外的实施台账。
+LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共55份（44既有+7原计划新增+4 D05子契约）；本文件为额外的实施台账。
 
 ## 9. 权威文档关系（目标）
 | 信息 | 权威文档 |
@@ -204,7 +208,7 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 | 用户确认范围 | PRODUCT_VISION.md |
 | 总体设计 | GAME_DESIGN.md |
 | 玩法 | GAMEPLAY_SYSTEMS.md 及对应专项 |
-| 世界生成 | WORLD_GENERATION.md |
+| 世界生成 | WORLD_GENERATION.md 总纲及其四份权威子契约 |
 | 美术视觉 | DESIGN.md |
 | 素材生产 | ASSET_PIPELINE.md |
 | 素材需求、实际库存、验收 | ASSET_REQUIREMENTS.md、ASSET_CATALOG.md、ASSET_ACCEPTANCE.md 分别负责 |
@@ -252,7 +256,7 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 ## 12. 执行记录
 - 2026-12-01：按用户要求将5批46项任务及文档变更范围保存入库；仅创建本计划并增加文档索引入口，不开始 B01–B05。原审查未重跑全部测试或逐文件验证素材，历史结论须在对应任务核实。
 - 2026-12-01：回读原基线 Git 树，确认实际44份既有 Markdown，原统计漏计 DOCUMENTATION_PLAN.md；矩阵覆盖全部44份既有文档及7份计划新增，无重复或遗漏。本实施台账另计。
-- 下一任务：B02-05。B02-04自然地形契约完成；正式水网、真实快照及渲染仍待G3验证，保留HE-B01/B03。
+- 下一任务：B02-06。B02-05村庄道路与D05拆分完成；正式水网、道路、真实快照及渲染仍待G3验证，保留HE-B01/B03。
 
 
 ### B01-01 基线核查证据（2026-12-01）
@@ -364,3 +368,10 @@ LICENSE 保持原样；CHANGELOG.md、docs/PLAYER_GUIDE.md 延后 G6。矩阵共
 - 交付：[D05](design/WORLD_GENERATION.md)自然地形执行契约：连续场到地表分类、共享边端口身份/方向/宽度/切向、下降秩避免跨区有向环、有限查询及区域内部路径/汇流/合法终点、跨界湖岸与水域掩码、岸线距离/多材质/halo及逻辑碰撞、资源归属和下游选址接口、失败策略及G3验收。同步环境组合、D13与验证、项目状态/路线图；原D05保留。具体阈值、尺度、河流密度、端口几何和正式算法待实测，不增加群系或玩法、不擅自选择外部数据替代。
 - 实际独立JS合成30 Seed×7×7有限Region图，2520共边、1138有效端口直线水格带、1470起点路径、96首边同高破平、332无出边起点、最长6步、0失败。仅候选秩/端口算术，不是实际河网、湖泊、内部寻路或视觉通过；复现口径见[OPEN_WORLD_01](validation/OPEN_WORLD_01.md)。最新[CI 46594489896/job 142460112483](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46594489896/job/142460112483)（ba67b7b）12/12通过、0失败、Vite8.4.0/Chromium成功，39.9401FPS/p95 33.4ms短时诊断。未本地重跑项目测试或重试外部数据下载，不追加商业许可审计。实际Region、水系、外部快照和正式渲染未实现或未验收，原D13状态不改。
 - 验收：原正文、21项G任务/依赖、29项T要求和状态保持，修改仅Markdown；任务14/46、B02 4/8，下一项B02-05。无新增待立即确认的正式决策，未改源码、素材、数据、配置或LICENSE。提交由Git历史回溯。
+
+### B02-05 村庄与道路、D05拆分（2026-12-01）
+
+- 状态：DONE（文档契约）；固定基线 [8b210cf](https://github.com/zhengxia19/Infinite-Valley/tree/8b210cff004261423e10b6912b2195aff92ccfd6)；用户明确执行B02-05并处理D05膨胀，依D05/B02-02–04/D06/D07/D08/D25、环境组合、现有generator.ts及asset-review-core.mjs。保留五模板/每村5–12栋、0–2候选/Region、出生5×5/100/256 Tile初值、公共保护与原门禁。
+- 交付：[D05总纲](design/WORLD_GENERATION.md)保留原基础规则、原三个标题锚点及专题入口；B02-02/03/04原完整正文逐字迁入[WORLD_GEOGRAPHY.md](design/WORLD_GEOGRAPHY.md)、[WORLD_GENERATION_CORE.md](design/WORLD_GENERATION_CORE.md)、[WORLD_TERRAIN.md](design/WORLD_TERRAIN.md)；新增[村庄道路](design/WORLD_SETTLEMENTS.md)作为第四子契约，按职责限定选址/有限halo仲裁、跨Region道路端口、桥/水车、出生及交易点BFS、保护和失败语义。候选算法、阈值、距离度量、正式数据编码/素材映射待G3/B02-06/07，不改变核心设计。历史证据保持；不增加D编号或任务，实际51份Markdown，预计56份（原52+4），5份原计划专项仍待建。
+- 核查：30 Seed×5×5 合成Region，1200条共边正反复算、1371对重叠候选、152个胜出候选、30次逆序胜者集合比对，另5个固定栅格BFS（连续桥面:可达；断桥:不可达；无桥:不可达；入口阻断:不可达；桥入口阻断:不可达），0失败。仅独立合成候选模型；[验证记录](validation/OPEN_WORLD_01.md)列出方法及局限。固定基线CI 46601275295/job 142482799143 已成功，未本地重跑。真实外部快照未取得，未重试；真实Region路网、完整出生/交易与权威碰撞待实施。
+- 验收：原21项G任务、29项T要求及状态不改变；仅Markdown变更。文档15/46、B02 5/8；下一项B02-06。无新的已锁定正式技术选型或需立即确认事项；未改源码、素材、数据、配置、LICENSE。提交由本段Git历史回溯。
