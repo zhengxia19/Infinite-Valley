@@ -17,3 +17,6 @@ HTTP认证、游客、恢复、导出；同源cookie/CSRF/Origin，短时一次�
 
 ## B02-03 生成身份与区块生命周期接口
 [D05世界生成执行契约](../design/WORLD_GENERATION.md)细化F的完整生成输入、Region/Chunk不可变Base、独立权威Delta、AOI加载/活跃引用和请求代次、碰撞就绪及释放条件。若正式采用外部数据，F的兼容身份包含固定快照和映射版本，不能在tick访问外网或从错误版本复建；客户端Worker按epoch/生成身份/请求代次校验，Delta另核revision。生成身份不替代worldId/epoch，服务端唯一权威不变。D12预算保持，正式协议及具体缓存实现留B04/G3；当前仍无正式服务端，未实现上述状态机。
+
+## B02-07 世界渲染边界
+[WORLD_RENDERING](WORLD_RENDERING.md)规定同一Phaser渲染器的输入适配、全局坐标/相机、实体视图、层/稳定排序/锚点、独立遮挡、跨区引用、资源生命周期及失效/恢复；不改变D10权威模拟、AOI、协议、服务端候选选型和D12预算。正式快照/Delta及实际实现仍待B04/G3。

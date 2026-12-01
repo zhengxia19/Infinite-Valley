@@ -108,3 +108,6 @@ PERF01–07均未完整验收：PERF01有单次启动诊断，PERF06有缓存条
 ## B02-06 地形素材映射契约补记（2026-12-01）
 
 [D05材质](../design/WORLD_MATERIALS.md)细化WORLD01–06/T02–05/T07/T08/T14/T15/T20及ART01–05；原T01–29要求和状态不改。163个源ID、64个陆地PNG头（32×32、8bit RGBA）；256种原始邻域mask规范化为47种合法mask；518400组12材质四格权重组合（含水，5×5权重网格）归一且非负；49152个合成像素整图/分片一致，0失败。仅独立合成/PNG头核查；固定基线[CI 46607026138](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46607026138)步骤成功，未本地重跑。实际批准纹理全面覆盖、跨Region自动拼接、权威Delta/碰撞、季节/水动画、统一Phaser及真机/用户验收仍待G3与相应功能阶段。[验证记录](../validation/OPEN_WORLD_01.md)。
+
+## B02-07 世界渲染契约补记（2026-12-01）
+[WORLD_RENDERING](WORLD_RENDERING.md)细化相机/拾取、稳定排序、锚点/遮挡、跨区实体、缓存和恢复核查，并映射原WORLD/ART/T/PERF验收；原T01–29及ART/PERF状态保持。675组相机坐标逆变换（15×15坐标×3缩放）、225组重定位差值、30组同Y排序/重定位与加载顺序对照、9组引用与过期令牌断言，共939项，0失败。仅独立数学/小模型，未调用Phaser；纹理成本为理论，基线[CI 46609020961](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46609020961)步骤成功，未本地重跑。真实生成/多人、真机及实时用户确认仍待G3。[验证记录](../validation/OPEN_WORLD_01.md)。
