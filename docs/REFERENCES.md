@@ -40,3 +40,5 @@ v2.0 · 2026-11-27 · 历史资料级研究；下述复用判断仅针对本轮�
 
 ## B02-02 数据入口复核（2026-12-01）
 [D05](design/WORLD_GENERATION.md)登记官网H/E/R及同源原始URL、编码、坐标、尺度、快照/缓存/失败语义。[HydroRIVERS产品页](https://www.hydrosheds.org/products/hydrorivers)可读，全球/亚洲Shapefile链接已定位但网页工具不支持ZIP；NASA原两链接重定向至[合并资料页](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/)。8个真实HTTP范围请求均容器DNS失败，未取文件字节；[实际验证](validation/OPEN_WORLD_01.md)。不追加商业许可审计。
+
+2026-12-01 联网复查：[验证记录](validation/OPEN_WORLD_01.md)含完整Holdridge/亚洲HydroRIVERS ZIP及真实ETOPO 2022局部DEM证据。NOAA [60角秒GeoTIFF索引](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/)与[ERDDAP元数据及区域查询](https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.html)为H缺失时的研究候选；原H灰度与米制DEM不等价。

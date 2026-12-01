@@ -57,4 +57,4 @@ HE-B01/B03需取得H/E/R实际样本/清单、来源/hash、真实解码/方向/
 
 
 
-**2026-12-01 联网复查更新：** GitHub研究CI已取得H/R manifest及sources JSON（HTTP 200、长度/hash见[实际验证](../validation/OPEN_WORLD_01.md)），四个旧PNG地址HTTP 404；这更新上方历史访问结果，不代表全部数据失效。优先依据真实manifest路径检查；仅缺失层核实同源数据，H另备选[ETOPO 2022 60秒全球GeoTIFF](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/)，实际米制高程不等同原H灰度，未正式采用。
+**2026-12-01 联网复查更新：** [实际验证](../validation/OPEN_WORLD_01.md)记录三份JSON成功；H六分片及overview、R桌面与移动24层、E及continents均404。H清单声明overview 5400×2700、tile 7200×5400、gutter 1；R清单声明R距离/名义半径×64（255外部）、G名义像素宽×64、B保留，尚无栅格实际解码。原始Holdridge（全球、含TIFF及多边形Shapefile）与HydroRIVERS（亚洲分包、线Shapefile）完整ZIP通过CRC及头部检查；[ETOPO 2022 60角秒全球GeoTIFF](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/)入口206/魔数正确，[ERDDAP](https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.html)局部61×61点已完整解析，米制高程非原H灰度。按已确认优先级研究这些回退输入，尚需地理同域、实际CRS/字段/解码、分类转换、确定性和持久快照验证；不锁定正式数据、比例或生成器。研究样本未公开上传。

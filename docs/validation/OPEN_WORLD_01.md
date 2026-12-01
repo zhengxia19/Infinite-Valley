@@ -91,3 +91,12 @@
 
 远端实际结果：[CI 46678804132/job 142754066810](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46678804132/job/142754066810)（4893338），5项合成检查成功；sources、height manifest、river manifest均HTTP 200、JSON对象解析成功，长度11205/625/6982字节，SHA-256分别为16f444463463773aecb0039af8c91306a6d411a5d30d51f6c1b76aaeaf94dd32、c9b6cf62e0cbd7d139ac304fcaa3363a9951d47b5cfc2bc603301a13580e038f、13add5180dcf7c1b48685bf8cae1239f5911765b56a770ceea97b37f16793494；生态、mobile/desktop level12、continents四个PNG地址HTTP 404。研究CI失败（退出1），证明GitHub联网可用但旧地址缺失，不证明所有实际清单内文件缺失。新增--discover从实际manifest提取同站PNG URL并进行最多32项64字节探测，另探测Holdridge原ZIP、HydroRIVERS亚洲ZIP、NOAA ETOPO 2022 60秒GeoTIFF（候选米制高程，非H等价快照）；独立本地合成URL过滤检查通过，未取得远端本轮探测结果。仅签名及头部检查，不宣称下载/解码或快照完成；不选择或导入替代数据。
 第二轮[CI 46679208963/job 142755547193](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46679208963/job/142755547193)（3d2269f）重复首轮3 JSON成功及4 PNG 404；H实际清单确认overview 5400×2700、tile 7200×5400、gutter 1，六分片及overview均404。R清单声明R=距离/名义半径×64（255外部）、G=名义像素宽×64、B保留；脚本把站点根相对`maps/...`误拼到manifest目录，24项河流结果无效，不能据此否决。已修正根路径解析并增加合成测试。三原始入口均HTTP 206且首64字节魔数正确，Content-Range总长分别Holdridge ZIP 2371188、HydroRIVERS亚洲ZIP 90510995、ETOPO GeoTIFF 465969062字节；不是完整下载。新增--originals在临时研究runner内校验完整两ZIP的CRC及Shapefile头、获取并解析NOAA ERDDAP 44–45°N/8–9°E局部米制高程CSV，只记录hash/元数据及范围，不保存或上传原始/派生文件；本地新增3项合成检查通过，未取得第三轮CI结果。H候选不是原灰度等价快照，R/E原始数据也须建立独立规范化/版本，不改正式地图。
+第三轮[CI 46679565717/job 142756832571](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46679565717/job/142756832571)（513f13f）原始日志：8项合成检查成功；修正根相对URL后H 7项、R 24项全部404，E/continents亦404，三JSON继续200；整体研究workflow失败是加工数据GET退出1，后续--discover及--originals步骤成功。实际完整样本：
+
+| 来源 | 实际字节/结果 | SHA-256 |
+|---|---|---|
+| Holdridge ZIP | 2371188；11文件，解压总4411161B，CRC全通过；holdridge.shp类型5、含TIFF | cfe22ba3476fee4dd785ba9430691dd22d2b4d9a645b78316ea8494169fc2bf1 |
+| HydroRIVERS 亚洲ZIP | 90510995；7文件，解压总378833273B，CRC全通过；HydroRIVERS_v10_as.shp类型3 | 29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525 |
+| ETOPO 60角秒局部CSV | 164898；61×61=3721点，无非有限值、缺失标记或重复点；纬44.008333333333326–45.008333333333326°，经8.008333333333326–9.008333333333326°，高程−1943.5至1360.4873m | be914ff66a70c31f3b93e2e2422999fd5c3bfd3612c25dcdfea60a8bf2e69f0b |
+
+局限：原始样本仅runner临时内存，未持久化或上传；ZIP验证不等于解析全部矢量、CRS、流量及分类；ETOPO仅区域样本，亚洲河网与该欧洲DEM不同域，不构成完整联合样本；原始数据入口成功不能替代规范化、生成器/Phaser集成与正式验收。当前阶段研究源获取PARTIAL、原加工栅格BLOCKED、正式采用仍待验证及确认。无游戏算法或素材变更，未重跑本地游戏测试；本轮游戏CI状态未完成，不宣称通过。

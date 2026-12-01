@@ -94,3 +94,5 @@ v2.0 · 2026-12-01 · B01-09 许可与来源审计基线。审查对象：[main 
 
 ## B02-01 地图来源许可补记（2026-12-01）
 [ADR014](docs/decisions/ADR-014-HEXAGONAL_EARTH.md)提供真实来源、公开条款和阻塞证据，归入LIC-06（不新建缺口编号）。官网原创CC BY 4.0声明不覆盖第三方数据，实际源码/许可证文件404；UNEP-WCMC Holdridge限制商业及再分发（未见额外授权），HydroRIVERS v1允许商业使用但限制独立再分发且衍生产品须满足保护性许可和署名要求；Natural Earth公有领域，NOAA及NASA/GEBCO需按具体文件核对。当前未导入任何外部代码/栅格，不声称地图数据许可通过；B02-02优先核实可获取性及技术契约；LIC-06的商业/再分发审计按ADR015延后，保留PENDING_AUDIT证据状态，不作为私人研究阻塞。实质性选型变化须用户确认。
+
+ADR014复查：研究runner临时取得Holdridge及HydroRIVERS亚洲ZIP（来源/哈希见验证记录），并通过NOAA NCEI [ETOPO 2022 ERDDAP 数据入口](https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.html)取得60角秒局部米制高程样本。ERDDAP元数据声明数据可免费使用及再分发，保留其来源、免责声明；未将第三方数据或衍生地图提交仓库或上传artifact。仍按ADR015及LIC-06处理后续分发，非正式采用或发布审计通过。
