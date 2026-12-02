@@ -43,7 +43,7 @@ ADR015（2026-12-01用户确认）限定当前为私人研究与测试，完整�
 | D06 | [docs/design/GAMEPLAY_SYSTEMS.md](docs/design/GAMEPLAY_SYSTEMS.md) | G1 | G1–G6 | D02/D05/D24/D25；参照D07/D08/D27 | 体力、背包、采集、农业、建造、制作、经济状态转换；具体数值由D07负责 | 已存在 |
 | D07 | [docs/design/CONTENT_AND_BALANCE.md](docs/design/CONTENT_AND_BALANCE.md) | G1 | G1–G6 | D06 | 内容数量、ID目录、价格/成本/时间等设计初值与平衡原则；实现后数值真源为受控内容数据 | 已存在 |
 | D08 | [docs/design/NPC_AND_ECOLOGY.md](docs/design/NPC_AND_ECOLOGY.md) | G1 | G1–G6 | D05–07 | 商人、动物、野生生态、钓鱼、离屏与归属；遵循D25多人规则 | 已存在 |
-| D09 | [docs/art/ASSET_PIPELINE.md](docs/art/ASSET_PIPELINE.md) | G1 | G1–G6 | D03/D04/D15/D21 | 素材生产、技术处理、实时交付、确认门禁与归档流程；视觉规格D03、实际记录见素材目录及验收 | 已存在 |
+| D09 | [docs/art/ASSET_PIPELINE.md](docs/art/ASSET_PIPELINE.md) | G1 | G1–G6 | D03/D04/D15/D21 | 素材生产、B03-03统一技术规格、实时交付、确认门禁与归档；视觉规格D03、实际记录见素材目录及验收 | B03-03 DONE |
 | D10 | [docs/engineering/ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) | G2 | G2–G6 | D05/D24–26 | 候选技术、模块职责、权威调度、AOI及同步架构；不替代协议/数据库细节 | 已存在 |
 | D11 | [docs/engineering/DATA_AND_SAVE.md](docs/engineering/DATA_AND_SAVE.md) | G2 | G2–G6 | D10/D24/D25/D28 | 持久化数据模型、事务、迁移、游客清理、导出、备份恢复 | 已存在 |
 | D12 | [docs/engineering/PERFORMANCE.md](docs/engineering/PERFORMANCE.md) | G2 | G2–G6 | D05/D10/D25/D27 | 客户端和服务端性能预算、容量目标及测量口径；实际数据见验证记录 | 已存在 |
