@@ -1,5 +1,5 @@
 # Infinite Valley 项目当前状态
-更新日期：2026-12-01。状态核查基线：[main @ c26bd53](https://github.com/zhengxia19/Infinite-Valley/tree/c26bd531de748164bba92780234dcff986df3497)（B02-08实施前固定Git树；本次文档提交由Git历史追溯）。设计基线 V2.0；客户端原型 package.json 版本 0.0.1，不是 V1.0 游戏发布版本。
+更新日期：2026-12-02。核查基线：[main @ 747ea90](https://github.com/zhengxia19/Infinite-Valley/tree/747ea902702a8ea1238b1f89a8b17047f92cf615)；本次提交由Git历史追溯。设计 V2.0；客户端原型 0.0.1，非正式发布。历史完整状态及实验记录见[固定版本](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/PROJECT_STATUS.md)。
 
 ## 1. 当前结论与使用方法
 **当前处于 G3 技术原型实施阶段，尚未通过 G3 门禁；正式共享世界尚未实现或部署。** 已有确定性地表原型、可运行 Phaser 探索预览、隔离的真实素材验收预览与成功 CI；不是完整可玩游戏。当前优先开展文档治理 B01–B05，保留原 G0–G6 任务依赖与产品范围。
@@ -58,8 +58,8 @@ B01-10固定回归快照：[46582742016](https://github.com/zhengxia19/Infinite-
 | Chromium交互 | 跨桥 x=922.0156、树冠遮挡数1、离开清零断言成功、errors=[] | headless、非真机；未验证所有资产状态 |
 | 浏览器性能 | 29.8701 FPS；p95帧间隔50ms | 约2秒采样，不可用于正式容量或设备验收 |
 | 报告归档 | CI上传成功 | 未下载本轮截图，不作视觉批准 |
-前期 [CI 46581864403](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46581864403) 为33.6550FPS/p95 33.4ms；[CI 46581285269](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46581285269) 为35.7995FPS/p95 33.4ms；[CI 46579055981](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46579055981) 为23.6838FPS/p95 50.1ms；[CI 46578295814](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46578295814) 为35.7995FPS/p95 33.4ms；[CI 46577654268](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46577654268) 为33.1568FPS/p95 33.4ms；[CI 46576740497](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46576740497) 为18.4281FPS/p95 66.7ms；[CI 46570133915](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46570133915) 为23.4099FPS/p95 50ms；更早 [CI 46567940607](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46567940607) 为23.5977FPS/p95 50.1ms；历史其他 runner 的结果有波动。D12 PC 60FPS、Android ≥30FPS 是目标，真机与容量未测；不得宣称通过。1000区块缓存上限测试并非内存增长实测。正式服务端、数据库、多人、AI、真机、全量内容、权限、负载与灾备尚未验证。B01-08已建立[D13逐T验收证据矩阵](engineering/TEST_AND_ACCEPTANCE.md)：0 PASS、9 PARTIAL、19 NOT_RUN、0 FAIL（无正式失败证据）、1 NEEDS_CONFIRMATION（T14技术前置未齐）。12项自动测试与单页浏览器脚本成功不等于正式验收；ART/PERF均未完整通过，后续B04与D17按实际实施同步。
-本任务没有本地重跑测试；读的是已完成 CI 的原始日志。新文档提交触发的后续 CI 不自动覆盖本页固定证据。
+历次CI和性能原始记录见[历史状态](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/PROJECT_STATUS.md#5-实际测试与性能)、[OPEN_WORLD_01](validation/OPEN_WORLD_01.md)及[D13验收矩阵](engineering/TEST_AND_ACCEPTANCE.md)。正式T01–29：0 PASS、9 PARTIAL、19 NOT_RUN、0 FAIL（无正式失败证据）、1 NEEDS_CONFIRMATION（T14前置未齐）。ART/PERF未完整通过；短时headless FPS及1000区块缓存条目上限不等于真机、长途内存或容量实测。
+上述为既有固定CI证据，本次文档收口未重跑测试；不自动改变验收状态。
 
 ## 6. 素材与美术状态
 证据：[素材目录](art/ASSET_CATALOG.md)、[环境组合实施记录](art/ENVIRONMENT_PLACEMENT.md)、[人物V2](art/CHARACTER_SAMPLE_V2.md)、[母版清单](../assets/source/environment/approved_components_v1/masters_manifest.json)、[B01-01基线核查](DOCUMENTATION_UPGRADE_PLAN.md#b01-01-基线核查证据2026-12-01)。视觉批准以既有用户记录为准，不扩展确认范围。
@@ -74,40 +74,7 @@ B01-10固定回归快照：[46582742016](https://github.com/zhengxia19/Infinite-
 当前无正式场景用户验收入口已部署的证据。历史Canvas诊断确认有效，但不能当作后续 Phaser 正式门禁已通过。新素材批量生产受既定 G3/D09 门禁约束。
 
 ## 7. 当前文档状态
-原有44份Markdown完整存在；实施台账、PROJECT_STATUS、ADR014新增后为47份；B02-05/06新增五份D05子契约，B02-07创建原计划WORLD_RENDERING，现存53份Markdown（272个文件，目录不变），剩4份原计划专项待创建。最终预计57份（原52+5，不含G6延期文档、LICENSE、源码和数据）。D01–D28及46项治理任务不增；B01-10原46份审查历史保留，B05全仓内容审查、追溯仍未结束。
-| 文档治理批次 | 状态 | 下一步 |
-|---|---|---|
-| B01 | DONE，10/10 | 第一批限定范围一致性验收通过 |
-| B02 | DONE，8/8 | 地图与世界渲染文档契约、集成验收规划收口；下一项B03-01 |
-| B03 | TODO，0/9 | 素材逐ID需求、库存、批准及缺陷台账 |
-| B04 | TODO，0/12 | 游戏、协议、内容、持久化、AI与部署技术契约 |
-| B05 | TODO，0/7 | 权威来源、追溯、更新触发和最终验收 |
-总进度18/46，仅文档治理任务计数，非游戏开发完成百分比；详细状态唯一台账为 [DOCUMENTATION_UPGRADE_PLAN.md](DOCUMENTATION_UPGRADE_PLAN.md)。本表为B02-08交付后快照，随相关后续提交更新。
-B01-03已重构 [文档索引](../DOCUMENTATION_PLAN.md)，当时46份全部登记，现已同步ADR014和D05五份子契约和WORLD_RENDERING共53份，保留D01–D28及原阶段；4份待建专项、2份G6延期文档单列。全量内容修正仍未完成。
-B01-05已重构 [README.md](../README.md)，核对本地启动、两种预览入口、操作、限制与文档导航。
-B01-06已清理工程/测试/许可现况、历史地表验证、角色及素材专项与附属说明中的失效状态描述，区分已归档与仍缺失、历史环境阻塞与当前CI。B02地图契约已收口，B03逐ID素材要求及验收细化仍待完成；历史原始两组视觉参考图未完整归档，不虚构证据。
-
-B01-07已强化 [AGENTS.md](../AGENTS.md)：先核对授权及基线，实质性决策先确认，未获确认新素材禁止提交任何分支，实际实时场景验收、证据、Git提交回读和最终自检；不改变产品设计或D17依赖。
-
-B01-08已同步[D13](engineering/TEST_AND_ACCEPTANCE.md)及实际验证记录，保留29项原验收，正式通过数0，G3未通过。
-
-B01-09已建立[D21许可及来源审计基线](../THIRD_PARTY_NOTICES.md)，12组上游特定版本/commit许可原文已核，实际直接依赖、传递依赖声明、工具、代码与素材批次证据已登记，6项许可缺口仍未闭合；不宣称再分发合规或G6授权通过。
-
-B01-10已完成第一批一致性验收，原21项开发任务/依赖、29项正式验收、D01–D28编号与阶段保持；与原始基线相比只修改/新增Markdown，其他blob未变。242处相对链接目标存在，详细证据见 [治理台账](DOCUMENTATION_UPGRADE_PLAN.md)。第一批完成不代表全部文档、素材许可或正式游戏验收通过。
-
-B02-02已建立[D05宏观地理数据契约](design/WORLD_GENERATION.md)，[验证记录](validation/OPEN_WORLD_01.md)登记8次DNS失败与10组人工合成采样断言通过；真实解码、项目采样器、独立Region及双端验证均未实施。原正式验收状态不变。
-
-B02-03已建立[D05世界生成执行契约](design/WORLD_GENERATION.md)，同步D10/D11/D28/D13；独立复算发现32位Seed hash碰撞及候选P64/128纬度覆盖不足，正式算法/尺度待验证，不改变现有生成器及世界边界。[CI 46591076477/job 142448769870](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46591076477/job/142448769870)（0116c28）12/12通过、0失败，Chromium成功、29.8626FPS/p95 33.4ms；为B02-03核实的回归，历史B01-10详细日志快照保留。完整证据见[OPEN_WORLD_01](validation/OPEN_WORLD_01.md)。
-
-B02-04已建立[D05自然地形执行契约](design/WORLD_GENERATION.md)，原型仍无正式Region水网/湖岸；本轮独立合成2520共边、1138有效端口水格带、1470路径0失败，仅拓扑/端口算术。[CI 46594489896/job 142460112483](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46594489896/job/142460112483)（ba67b7b）为B02-04固定核实回归：12/12、0失败，构建/Chromium通过，39.9401FPS/p95 33.4ms；B02-03及更早固定证据保留。详见[OPEN_WORLD_01](validation/OPEN_WORLD_01.md)，原正式验收不变。
-
-B02-05完成[村庄道路子契约](design/WORLD_SETTLEMENTS.md)及[D05总纲拆分](design/WORLD_GENERATION.md)；30 Seed×5×5 合成Region，1200条共边正反复算、1371对重叠候选、152个胜出候选、30次逆序胜者集合比对，另5个固定栅格BFS（连续桥面:可达；断桥:不可达；无桥:不可达；入口阻断:不可达；桥入口阻断:不可达），0失败。独立合成诊断并非真实村庄/道路、出生或游戏验收。基线[CI 46601275295/job 142482799143](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46601275295/job/142482799143)步骤状态成功，未本地重跑；原T/ART/PERF状态不变。
-
-B02-06完成[D05材质子契约](design/WORLD_MATERIALS.md)：实查64陆地纹理ID和实际V3深浅水来源，细化掩码、全局拼接、道路地基及缺失策略。163个源ID、64个陆地PNG头（32×32、8bit RGBA）；256种原始邻域mask规范化为47种合法mask；518400组12材质四格权重组合（含水，5×5权重网格）归一且非负；49152个合成像素整图/分片一致，0失败。仅独立核查，不代表正式区域渲染/视觉验收。基线[CI 46607026138/job 142502285194](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46607026138/job/142502285194)步骤成功；未本地重跑、未解码实际PNG，原正式验收状态不变。
-
-B02-07完成[世界渲染契约](engineering/WORLD_RENDERING.md)，明确双入口共用渲染器、相机/锚点/排序/遮挡、跨区实体与资源生命周期；675组相机坐标逆变换（15×15坐标×3缩放）、225组重定位差值、30组同Y排序/重定位与加载顺序对照、9组引用与过期令牌断言，共939项，0失败。独立数学/引用模型非正式实现。每逻辑Chunk完整RGBA8纹理4MiB，25块100MiB超手机64MiB纹理预算（仅理论，非实测）。基线[CI 46609020961/job 142509135394](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46609020961/job/142509135394)步骤success，未本地重跑，实际统一渲染及正式验收未完成。
-
-B02-08完成[集成与验收规划](engineering/WORLD_RENDERING.md#9-b02-08-集成与验收实施规划)，覆盖原G3-01–07依赖、统一渲染迁移、正式验收矩阵及B03/B04交接；B02八项仅文档DONE。基线[CI 46612048467/job 142519522238](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46612048467/job/142519522238)步骤success，未本地重跑；实际G3与正式验收状态不变。
+53份Markdown、274个Git文件（核查基线），26份正式D编号文档；4份专项待建，D22/D23按G6延期。权威索引见[DOCUMENTATION_PLAN](../DOCUMENTATION_PLAN.md)。文档治理18/46：B01 10/10、B02 8/8、B03 0/9、B04 0/12、B05 0/7；唯一任务状态见[治理台账](DOCUMENTATION_UPGRADE_PLAN.md)。B01/B02仅限定文档交付完成，实际G3未通过。历次B01/B02证据见[固定历史台账](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/DOCUMENTATION_UPGRADE_PLAN.md#12-执行记录)及[验证记录](validation/OPEN_WORLD_01.md)；不在现行状态重复实验数据。
 
 ## 8. 缺口、阻塞及待确认
 优先级沿用既有治理任务；下表为状态跟踪，不是新增功能或变更授权。
@@ -123,10 +90,10 @@ B02-08完成[集成与验收规划](engineering/WORLD_RENDERING.md#9-b02-08-集�
 | S-08 | TODO | 正式权威服务端、身份、持久化、AI及多人未实现 | B04细化契约，G3-01至07按D17依赖实施 |
 | S-09 | DEFERRED（完整许可审计） | D21许可基线完成，六项原缺口保留；按ADR015不阻塞私人研究。依赖锁定、来源与实际数据完整性等技术工作继续 | D21 LIC-01–06；公开分发/商业化前复核，G6门禁保留 |
 | S-10 | DEFERRED / NEEDS_CONFIRMATION（按阶段） | 当前私人研究；正式域名、公开运营/商业化、创建正式世界及部署尚待相应确认 | G6及实际发布前单独确认；不阻塞本地文档工作 |
-B02-01至08文档归档及研究契约完成；B02-02的8次真实数据请求DNS失败（B02-03/04/05/06/07/08未重试），上游仓库历史404，实际外部数据集成仍受阻，不能宣称数据集成通过；许可缺口不再列为当前私人研究阻塞。具体见ADR014，当前不请求正式采用确认。B01-02及其他历史环境限制保留，不能推定其他网络或环境均失败。
+B02文档完成不代表外部数据适配或正式地图采用；最新数据状态以S-04及ADR014为准。
 
 ## 9. 下一步与维护
 下一项 B03-01，全仓库素材盘点：核对PNG、图集、Manifest、母版、派生组件、ZIP及运行资产；以D03/D09、D05五子契约、WORLD_RENDERING、实际Git与构建引用为依据，区分批准、归档、集成、缺失与历史候选。按[实施台账](DOCUMENTATION_UPGRADE_PLAN.md)执行，不提前开始生产或G3，不改地图方案或扩大确认范围。
-维护规则：相关功能/素材/决策/测试变化提交时同步本页与权威专项文档，标注证据对应 commit、CI 及测试范围；保持状态汇总简洁，完整历史保留于Git、验证记录与专项台账。若没有新的验证，不更新为通过；历史批准与正式验收分别记录。不得仅以本文件或文档完成作为游戏功能验收凭据。
+维护规则：相关功能/素材/决策/测试变化提交时同步本页与权威专项文档，标注证据对应 commit、CI 及测试范围；只维护当前状态及指向权威证据的链接；禁止复制历次实验、完整设计及任务日志；完整历史保留于固定Git版本和验证记录。若没有新的验证，不更新为通过；历史批准与正式验收分别记录。不得仅以本文件或文档完成作为游戏功能验收凭据。
 
-宏观数据获取复查（2026-12-01）：用户确认优先加工数据，实际缺失才逐层核实同源/替代。独立[研究CI](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46679565717/job/142756832571)完整验证：8项合成检查成功；31个manifest PNG均404，原始Holdridge与亚洲HydroRIVERS ZIP全量CRC及Shapefile头、ETOPO局部CSV完整网格检查通过。仅临时runner研究样本，未公开上传数据、未形成持久快照或正式适配；整体研究CI仍因加工地址404失败。见[验证记录](validation/OPEN_WORLD_01.md)。S-04仍PARTIAL，B02文档完成状态及下一项B03-01保持；未改生成器、资产或正式世界。
+数据获取最新证据：[研究CI](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46679565717/job/142756832571)、[ADR014](decisions/ADR-014-HEXAGONAL_EARTH.md)、[验证记录](validation/OPEN_WORLD_01.md)；31个加工PNG均404，原始研究样本已获取并检查，尚无持久快照或适配。
