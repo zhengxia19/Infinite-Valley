@@ -65,13 +65,14 @@ ADR015（2026-12-01用户确认）限定当前为私人研究与测试，完整�
 | D28 | [docs/engineering/WORLD_ADMINISTRATION.md](docs/engineering/WORLD_ADMINISTRATION.md) | G2 | G2–G6 | D10/D11/D24/D25 | 管理员专属世界生命周期、CLI计划、epoch、管理操作及审计 | 已存在 |
 D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理预计57份；仍按真实发布实现编写。
 
-## 4. 治理、专项与验证文档（现存17份）
+## 4. 治理、专项与验证文档（现存18份）
 | 文件 | 适用阶段/批次 | 依据/关联 | 职责与权威边界 | 类型/状态 |
 |---|---|---|---|---|
 | `DOCUMENTATION_PLAN.md`（本文件） | 治理/全阶段 | D01/D15/D19/D17 | 文档职责、权威、依赖、适用阶段、存续状态的唯一索引 | 现行索引 |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | B01/全阶段 | 固定Git/CI证据、D17、治理台账 | 当前开发状态及缺口的证据汇总；不改需求或阶段依赖 | 现行汇总 |
 | [docs/DOCUMENTATION_UPGRADE_PLAN.md](docs/DOCUMENTATION_UPGRADE_PLAN.md) | B01–B05 | D15/D17/项目状态 | 46项文档治理任务、范围、验收及执行记录的唯一台账 | 现行台账 |
 | [docs/art/ASSET_CATALOG.md](docs/art/ASSET_CATALOG.md) | G1–G6/B03 | D03/D09/资产文件与清单 | 实际资产库存、版本、位置、来源；B03-01已盘点，历史批准记录保留，后续独立验收台账承接 | B03-01 DONE |
+| [docs/art/ASSET_REQUIREMENTS.md](docs/art/ASSET_REQUIREMENTS.md) | B03/G1–G5 | D03/D05–08/D09/D04、C19 | A01–A14逐对象/方向/动作/季节/状态需求、库存映射；生产批次后续完善 | B03-02 DONE |
 | [docs/art/ASSET_SELECTION.md](docs/art/ASSET_SELECTION.md) | G1–G3/B03 | D03/D09/D18/D21 | 历史素材选型、候选来源及筛选理由；不覆盖自主生成路线及当前规格 | 历史研究/待修 |
 | [docs/art/ASSET_TOOLCHAIN.md](docs/art/ASSET_TOOLCHAIN.md) | G1–G5/B03 | D03/D09/D15 | 工具链、成本约束、试产与环境可用性证据；不得推定历史工具能力仍有效 | 现存待同步 |
 | [docs/art/CHARACTER_SAMPLE_V2.md](docs/art/CHARACTER_SAMPLE_V2.md) | G3/B03 | D03/D09/ADR013 | V2男女样本技术规格、校验、用户确认及剩余引擎工作 | 样本证据 |
@@ -103,11 +104,10 @@ D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理
 | [tools/art/placement_v2/README.md](tools/art/placement_v2/README.md) | D05/D09、环境组合 | V2区域离线组合、桥路与地形诊断 |
 | [tools/art/placement_v3/README.md](tools/art/placement_v3/README.md) | D05/D09、环境组合 | V3独立遮挡、自动拼接及复现 |
 
-## 6. 尚待新增专项文档（4份）
-以下均未创建，路径用代码形式展示而非失效链接。PROJECT_STATUS.md、ADR-014、WORLD_RENDERING.md已分别于B01-02、B02-01、B02-07创建，计入第4节；与下列4份合计为既定7份计划新增专项。保持原D编号，不另行分配未经必要的D编号。
+## 6. 尚待新增专项文档（3份）
+以下均未创建，路径用代码形式展示而非失效链接。PROJECT_STATUS.md、ADR-014、WORLD_RENDERING.md、ASSET_REQUIREMENTS.md已分别于B01-02、B02-01、B02-07、B03-02创建，计入第4节；与下列3份合计为既定7份计划新增专项。保持原D编号，不另行分配未经必要的D编号。
 | 计划路径 | 创建任务/适用阶段 | 依据/关联 | 预定职责（待实现） |
 |---|---|---|---|
-| `docs/art/ASSET_REQUIREMENTS.md` | B03/G1–G5 | D03/D05–08/D09/D04、C19 | 素材ID、规格、状态变体、数量、生产优先级及缺口 |
 | `docs/art/ASSET_ACCEPTANCE.md` | B03/G3–G6 | D03/D09/D13、素材目录、实际用户/测试证据 | 逐资产版本、确认范围、归档、集成、技术验收及缺陷记录 |
 | `docs/engineering/PROTOCOL_SPEC.md` | B04/G2–G6 | D10/D24–28/D11 | 公共网络消息、版本、错误、幂等、快照/增量与重连契约；D27保留AI包装及授权职责 |
 | `docs/engineering/CONTENT_SCHEMA.md` | B04/G2–G6 | D06–08/D11、C19 | 内容数据结构、引用约束、校验及版本；数值设计归D07，实际数值归正式数据 |
@@ -128,5 +128,5 @@ G3仍需先验证唯一世界、多人/AI同步、游客转换、并发冲突、
 
 ## 8. 存续统计及质量规则
 现行信息单一权威：设计规则归对应D/子契约、实施任务归D17、文档任务归治理台账、实际证据归验证记录及固定Git/CI、库存归素材目录和实际清单、状态仅摘要及链接。变更时更新权威原文及必要状态链接；不把完整实验或历史日志重复追加至现行文档。历史以固定commit链接保留，不新增治理批次；B05仍负责最终追溯及自动检查。
-截至2026-12-02核查基线：53份现存Markdown（26份正式设计基线、17份治理/专项/验证含D05五份子契约及世界渲染、10份附属），4份尚待新增专项，治理完成预计57份。D22/D23两份G6延期文档不计入。原计划52份，B02-05/06按用户处理D05膨胀指示增五份子契约；B02-07为原计划专项，不增加D编号、治理任务或游戏范围。历史初始44份，加治理台账1份、PROJECT_STATUS.md、ADR014、WORLD_RENDERING.md各1份、D05子契约5份。LICENSE、JSON、Manifest、PNG、ZIP、HTML、脚本及实际测试报告不计入Markdown文档数。
+截至2026-12-02核查基线：54份现存Markdown（26份正式设计基线、18份治理/专项/验证含D05五份子契约及世界渲染、10份附属），3份尚待新增专项，治理完成预计57份。D22/D23两份G6延期文档不计入。原计划52份，B02-05/06按用户处理D05膨胀指示增五份子契约；B02-07为原计划专项，不增加D编号、治理任务或游戏范围。历史初始44份，加治理台账1份、PROJECT_STATUS.md、ADR014、WORLD_RENDERING.md、ASSET_REQUIREMENTS.md各1份、D05子契约5份。LICENSE、JSON、Manifest、PNG、ZIP、HTML、脚本及实际测试报告不计入Markdown文档数。
 用户确认优先；文件名英文、正文中文；稳定任务/测试/需求/决策编号，实际运行证据为完成依据。禁止复制未经授权参考图片，原始两组主参考图未完整归档，建筑不得使用此前独立参考。已批准素材不可擅自替换，未确认素材不可提交（含候选）；新素材实际Phaser完整交互场景验收。截图只可作为内部证据。每次修改提交并回读。后续新增/迁移/删除文档须同步本索引、任务台账和状态；B05进一步完成全仓追溯与最终一致性验收。B01-10及B02-08已完成前两批文档一致性收口；B03–B05继续素材、技术契约及全仓最终审查。

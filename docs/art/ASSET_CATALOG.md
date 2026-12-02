@@ -23,7 +23,7 @@
 | [农事动作](../../assets/source/characters/farming_actions_v1/) | 2原稿+2动作图集PNG；2atlas、1validation、1脚本 | 原稿历史批准，裁切为运行候选 | 共96帧（男女各48）、24动画；64×80扩展画布非新人物显示规格；工具烘焙、未独立分层/正式集成 |
 | [placement_v1预览](../../tools/art/placement_v1/previews/) / [v2预览](../../tools/art/placement_v2/previews/) / [v3预览](../../tools/art/placement_v3/previews/) | 3 JPG、4 SVG、3 PNG | 历史组合诊断证据 | 不是新素材或正式实时验收，不计入可用资产覆盖 |
 
-资产目录内其他19文件为7 README、9 JSON、2 Python、1 ZIP（157 PNG之外）；所有文件的实际路径、Git blob SHA与长度由[固定树](https://github.com/zhengxia19/Infinite-Valley/tree/aeb6ac0f85debdab5e46b1adebc99fc074cd3ed1/assets)核查，不另抄整份机器清单。V2候选根目录仅有历史迁移README；当前不存在独立作物候选目录。既有A01–A14大类表见下文；缺口需求、逐ID状态及生产批次留B03-02至09，不把候选或历史母版当成需求已覆盖。
+资产目录内其他19文件为7 README、9 JSON、2 Python、1 ZIP（157 PNG之外）；所有文件的实际路径、Git blob SHA与长度由[固定树](https://github.com/zhengxia19/Infinite-Valley/tree/aeb6ac0f85debdab5e46b1adebc99fc074cd3ed1/assets)核查，不另抄整份机器清单。V2候选根目录仅有历史迁移README；当前不存在独立作物候选目录。既有A01–A14大类表见下文；具体需求见[ASSET_REQUIREMENTS](ASSET_REQUIREMENTS.md)；逐ID实际批准状态及生产批次留B03-03至09，不把候选或历史母版当成需求已覆盖。
 
 ### 批准组件源ID（以实际HTML sources与ZIP为准）
 
@@ -46,7 +46,7 @@
 - 135次清单路径/元数据核对（122唯一文件，0异常）：5母版路径及长度；34候选文件；13派生对象源文件及30层的Git blob SHA；23 V4的Git blob SHA；四atlas的实际图片及V2分层/帽子路径。候选/母版SHA-256为原清单记录，本次未逐张解码或重算；Git blob SHA与SHA-256不可混用。
 - 四atlas均48帧，V2各8动画、农事各12动画；合计192帧引用、40动画，缺引用0，按各自meta.size核对越界0；仅元数据检查，不等于每张PNG像素与姿势/动画合格。
 - 实际读取批准HTML blob cf9b25f7fb7a5766c9d245cbdd2f6f5b7ccd3a0f及组件ZIP blob 810da7bfb3482b8050d2f703fc1b0d90bb28d6f3（1,415,543字节），独立解析ZIP末尾/中央目录及本地头，163条stored记录、163唯一ID、与HTML内嵌PNG逐字节一致且每条CRC32一致，0异常；另检查全部163 PNG签名及IHDR。未重跑archive.mjs或完整PNG像素解码。
-- 现有缺证/待实施：两组主视觉历史原始参考未完整归档、V2原始制作包、早期V3/V4完整母版、隐藏面配准/冬季无叶枝条及桥栏、全状态地形/道路/水体/人物动作等；A07–A14尚无完整正式资产集，逐需求缺口由B03-02确认。不得将历史候选、新素材、图集加载或原稿确认等同正式视觉/技术/集成验收。
+- 现有缺证/待实施：两组主视觉历史原始参考未完整归档、V2原始制作包、早期V3/V4完整母版、隐藏面配准/冬季无叶枝条及桥栏、全状态地形/道路/水体/人物动作等；A07–A14尚无完整正式资产集，逐需求缺口映射见[ASSET_REQUIREMENTS](ASSET_REQUIREMENTS.md)。不得将历史候选、新素材、图集加载或原稿确认等同正式视觉/技术/集成验收。
 
 **B03-01结论：DONE（库存与来源/运行引用核查）**。本项不生产或修改资产，不替代B03-02需求分解、B03-05逐资产确认台账或B03-09完整性验收；不改变D09、ART01–05及G3门禁。历史批准原范围保留，下列原有大类与历史记录仅作上下文。
 
