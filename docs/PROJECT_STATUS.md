@@ -1,5 +1,5 @@
 # Infinite Valley 项目当前状态
-更新日期：2026-12-02。核查基线：[main @ 747ea90](https://github.com/zhengxia19/Infinite-Valley/tree/747ea902702a8ea1238b1f89a8b17047f92cf615)；本次提交由Git历史追溯。设计 V2.0；客户端原型 0.0.1，非正式发布。历史完整状态及实验记录见[固定版本](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/PROJECT_STATUS.md)。
+更新日期：2026-12-02。核查基线：[main @ aeb6ac0](https://github.com/zhengxia19/Infinite-Valley/tree/aeb6ac0f85debdab5e46b1adebc99fc074cd3ed1)；本次提交由Git历史追溯。设计 V2.0；客户端原型 0.0.1，非正式发布。历史完整状态及实验记录见[固定版本](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/PROJECT_STATUS.md)。
 
 ## 1. 当前结论与使用方法
 **当前处于 G3 技术原型实施阶段，尚未通过 G3 门禁；正式共享世界尚未实现或部署。** 已有确定性地表原型、可运行 Phaser 探索预览、隔离的真实素材验收预览与成功 CI；不是完整可玩游戏。当前优先开展文档治理 B01–B05，保留原 G0–G6 任务依赖与产品范围。
@@ -70,11 +70,11 @@ B01-10固定回归快照：[46582742016](https://github.com/zhengxia19/Infinite-
 | V2男女角色 | 历史视觉确认、图集已归档 | 验收预览使用实际角色；正式集成、完整动作、真正换装及真机待完成 |
 | 农事动作 | 原稿历史批准、裁切候选及校验文件存在 | 64×80扩展画布技术候选，不改48×64显示规格；独立动作层和实际引擎验收待完成 |
 | NPC、作物、动物、室内家具、图标、特效、UI、音频 | 部分概念或需求已有；未形成完整正式资产集 | 按B03逐ID核查缺口；未经确认的作物候选曾被撤销，不视为批准资产 |
-五组母版路径及大小已在 B01-01 逐项匹配；没有在本轮重新下载PNG验证SHA-256。ZIP源组件和批准HTML的字节一致性由最新 CI 资产构建与测试覆盖。160独立PNG为物理文件数，含预览及历史候选，不等于160正式资产；ZIP内163组件不计入该数。不得依据文件数量推定完整生产或验收通过。逐资产的需求、验收与缺口将在 B03 建立。
+B03-01已完成[全仓素材盘点](art/ASSET_CATALOG.md#b03-01-全仓素材盘点2026-12-02)：160独立PNG（含候选/诊断），163唯一源组件ZIP与批准HTML逐字节及CRC一致，135次清单核对、四atlas帧引用均无异常；运行引用与历史批准分开。未重新构建、未逐张独立PNG像素/大母版SHA-256复验。逐ID需求及正式验收仍待B03-02至09。
 当前无正式场景用户验收入口已部署的证据。历史Canvas诊断确认有效，但不能当作后续 Phaser 正式门禁已通过。新素材批量生产受既定 G3/D09 门禁约束。
 
 ## 7. 当前文档状态
-53份Markdown、274个Git文件（核查基线），26份正式D编号文档；4份专项待建，D22/D23按G6延期。权威索引见[DOCUMENTATION_PLAN](../DOCUMENTATION_PLAN.md)。文档治理18/46：B01 10/10、B02 8/8、B03 0/9、B04 0/12、B05 0/7；唯一任务状态见[治理台账](DOCUMENTATION_UPGRADE_PLAN.md)。B01/B02仅限定文档交付完成，实际G3未通过。历次B01/B02证据见[固定历史台账](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/DOCUMENTATION_UPGRADE_PLAN.md#12-执行记录)及[验证记录](validation/OPEN_WORLD_01.md)；不在现行状态重复实验数据。
+53份Markdown、274个Git文件（核查基线），26份正式D编号文档；4份专项待建，D22/D23按G6延期。权威索引见[DOCUMENTATION_PLAN](../DOCUMENTATION_PLAN.md)。文档治理19/46：B01 10/10、B02 8/8、B03 1/9、B04 0/12、B05 0/7；唯一任务状态见[治理台账](DOCUMENTATION_UPGRADE_PLAN.md)。B01/B02仅限定文档交付完成，实际G3未通过。历次B01/B02证据见[固定历史台账](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/DOCUMENTATION_UPGRADE_PLAN.md#12-执行记录)及[验证记录](validation/OPEN_WORLD_01.md)；不在现行状态重复实验数据。
 
 ## 8. 缺口、阻塞及待确认
 优先级沿用既有治理任务；下表为状态跟踪，不是新增功能或变更授权。
@@ -93,7 +93,7 @@ B01-10固定回归快照：[46582742016](https://github.com/zhengxia19/Infinite-
 B02文档完成不代表外部数据适配或正式地图采用；最新数据状态以S-04及ADR014为准。
 
 ## 9. 下一步与维护
-下一项 B03-01，全仓库素材盘点：核对PNG、图集、Manifest、母版、派生组件、ZIP及运行资产；以D03/D09、D05五子契约、WORLD_RENDERING、实际Git与构建引用为依据，区分批准、归档、集成、缺失与历史候选。按[实施台账](DOCUMENTATION_UPGRADE_PLAN.md)执行，不提前开始生产或G3，不改地图方案或扩大确认范围。
+下一项 B03-02，素材需求分解：依据D03/D09、D05各子契约、D06–08、D04、C19和B03-01实际库存，细化A01–A14物件/方向/动作/季节/状态需求；不提前生产素材、修改设计或实施G3。
 维护规则：相关功能/素材/决策/测试变化提交时同步本页与权威专项文档，标注证据对应 commit、CI 及测试范围；只维护当前状态及指向权威证据的链接；禁止复制历次实验、完整设计及任务日志；完整历史保留于固定Git版本和验证记录。若没有新的验证，不更新为通过；历史批准与正式验收分别记录。不得仅以本文件或文档完成作为游戏功能验收凭据。
 
 数据获取最新证据：[研究CI](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46679565717/job/142756832571)、[ADR014](decisions/ADR-014-HEXAGONAL_EARTH.md)、[验证记录](validation/OPEN_WORLD_01.md)；31个加工PNG均404，原始研究样本已获取并检查，尚无持久快照或适配。

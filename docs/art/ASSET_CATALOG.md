@@ -1,7 +1,54 @@
 # 美术资产目录与验收状态
 
 ## 当前状态（2026-12-01，B01-06）
-五组环境素材（含重制树木）用户视觉确认有效，5张完整母版已归档至[masters](../../assets/source/environment/approved_components_v1/masters/)，163源组件ZIP与批准HTML均已入库；199运行组件、18配准对象及隔离Phaser预览已实际构建和测试（[CI 46578295814 / job 142406207059](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46578295814/job/142406207059)）。V3/V4和V2既有批准范围不变；原始首张风格场景、早期V3/V4原始母版、V2原始处理包等未完整归档事项仍待核实，不因五组新母版归档一并标完成。配准隐藏面、全部状态覆盖、正式地图统一、真机及D09正式用户验收仍未完成。下方各2026-11-27段落按当时状态保留，初始树木拒绝、候选待确认、传输失败、尚未集成等旧描述不能覆盖后续确认/归档结果。过去候选入库措辞仅历史，不授权新未确认资产提交。完整逐ID台账由B03建立。
+历史状态全文见[固定原目录](https://github.com/zhengxia19/Infinite-Valley/blob/747ea902702a8ea1238b1f89a8b17047f92cf615/docs/art/ASSET_CATALOG.md#当前状态2026-12-01b01-06)；以下B03-01为当前库存快照，原确认及历史章节保留，不扩大批准范围。
+
+## B03-01 全仓素材盘点（2026-12-02）
+
+**基线与口径**：[main @ aeb6ac0](https://github.com/zhengxia19/Infinite-Valley/tree/aeb6ac0f85debdab5e46b1adebc99fc074cd3ed1)，完整Git树未截断，274文件、176个assets/文件、160独立PNG（assets内157，工具预览3）、3 JPG、4 SVG、1组件ZIP、1含源组件的批准HTML；index.html是程序入口而非美术资产。原始数据研究样本、运行生成目录和历史会话交付包不计为已归档美术资产。文件数、逻辑ID、动画帧、组合变体、派生组件及运行纹理分别计数，不相加得出正式资产数或覆盖率。
+
+### 物理库存与批准边界
+
+| 固定基线目录/文件 | 实存 | 视觉/归档状态 | 运行引用和剩余事项 |
+|---|---:|---|---|
+| [environment_v1](../../assets/candidates/environment_v1/) | 34组件PNG+2预览PNG；1清单、1脚本 | 历史裁切候选，不是本次批准 | 正式运行不得静默采用；历史terrain-stitch引用需与正式来源分离 |
+| [environment_layers_v1](../../assets/derived/environment_layers_v1/) | 13对象、30层PNG及1清单 | 可见像素派生候选 | 历史V3组合验证；不能恢复隐藏面，不当正式新资产 |
+| [masters_v1](../../assets/source/environment/masters_v1/) | 5母版PNG | 历史原稿确认、已归档 | 首张主风格场景原PNG未完整归档；母版不等于运行组件 |
+| [water_v3](../../assets/source/environment/water_v3/) | 14 PNG | 历史视觉批准、已归档 | 实际build只读取water_deep、water_shallow；其余岸线/泡沫/波纹/水生物等不等于已集成 |
+| [rocks_v3](../../assets/source/environment/rocks_v3/) | 12 PNG | 历史视觉批准、已归档 | 不见当前build直接读取；矿石/石块等正式游戏状态未验收 |
+| [environment_v4](../../assets/source/environment/environment_v4/) | 23 PNG；6草地纹理可拆54子块 | 历史视觉批准；组合未通过 | 6草、6菌、4大型岩、7建筑桥梁；54子块为清单派生帧，不是额外PNG；不见当前build直接读取 |
+| [五组重制母版](../../assets/source/environment/approved_components_v1/masters/) | 5 PNG、1母版清单 | 树木为用户确认重制版，其余四组确认；原图归档 | 5项文件长度与清单一致；本次未重算大母版SHA-256 |
+| [components.zip](../../assets/source/environment/approved_components_v1/components.zip) / [批准HTML](../../tools/art/approved_components_v1/approved_review.html) | 163唯一源ID，两种容器保存相同字节 | 用户历史实时Canvas确认；已归档 | 本次逐条ZIP/HTML字节、CRC及PNG头检查通过；不扩大至正式Phaser样片 |
+| [V2女](../../assets/source/characters/character_v2/female/) / [V2男](../../assets/source/characters/character_v2/male/) | 各14PNG+1atlas，共28PNG、96逻辑帧 | 视觉确认、归档；6类同轮廓换色及帽子 | build只拷贝男default.png；女、换装层未接入此入口；原始生成/处理完整包仍缺证 |
+| [农事动作](../../assets/source/characters/farming_actions_v1/) | 2原稿+2动作图集PNG；2atlas、1validation、1脚本 | 原稿历史批准，裁切为运行候选 | 共96帧（男女各48）、24动画；64×80扩展画布非新人物显示规格；工具烘焙、未独立分层/正式集成 |
+| [placement_v1预览](../../tools/art/placement_v1/previews/) / [v2预览](../../tools/art/placement_v2/previews/) / [v3预览](../../tools/art/placement_v3/previews/) | 3 JPG、4 SVG、3 PNG | 历史组合诊断证据 | 不是新素材或正式实时验收，不计入可用资产覆盖 |
+
+资产目录内其他19文件为7 README、9 JSON、2 Python、1 ZIP（157 PNG之外）；所有文件的实际路径、Git blob SHA与长度由[固定树](https://github.com/zhengxia19/Infinite-Valley/tree/aeb6ac0f85debdab5e46b1adebc99fc074cd3ed1/assets)核查，不另抄整份机器清单。V2候选根目录仅有历史迁移README；当前不存在独立作物候选目录。既有A01–A14大类表见下文；缺口需求、逐ID状态及生产批次留B03-02至09，不把候选或历史母版当成需求已覆盖。
+
+### 批准组件源ID（以实际HTML sources与ZIP为准）
+
+| 组 | ID范围/组成 | 数量 |
+|---|---|---:|
+| 陆地/地基 | grass、dirt、wet_dirt、wetland、sand、forest、hill、stone、brick、yard 各0–5；foundation0–3 | 64 |
+| 建筑及附件 | cottage/shop/mill/market/tower 各整图、_base、_roof；wheel、door、window、step、crate | 20 |
+| 模块化桥 | wood/rope/stone/garden 各_example、_deck、_rail、_pier | 16 |
+| 围栏及道具 | fence、fence2、wall、wall2、gate_closed、gate_open、gate_stone、wood_steps、stone_steps、sign、notice、lamp、barrel、flowers、box、flowerbed、bench | 17 |
+| 四季树 | oak/pine/birch/willow × spring/summer/autumn/winter，各整图、_trunk；13个_canopy（oak/birch/willow winter无独立canopy） | 45 |
+| 水纹 | water（源组件存在；运行水纹使用V3） | 1 |
+| 合计 | 163唯一ID；全部PNG头为8bit RGBA，64陆地与water为32×32 | 163 |
+
+### 运行资产与实际覆盖
+
+[build.mjs](../../tools/art/approved_components_v1/build.mjs) 使用 [archive.mjs](../../tools/art/approved_components_v1/archive.mjs) 从批准ZIP读取163个PNG、清理透明边，5建筑+13有树冠季节对象配准，增加36上下层；合计199运行sprite记录（不是199新批准源资产）。生成2张1024px图集及其JSON、两固定布局48张256px地形分片、男角色actor.png、运行manifest.json；运行目录public/asset-review/与dist/由构建产生、不入Git。现行素材预览 [asset-review.ts](../../src/client/asset-review.ts) 加载两页图集、地形分片、男角色及场景manifest，季节切换针对树木；[main.ts](../../src/client/main.ts) 根路径仍为占位探索。既有[CI](https://github.com/zhengxia19/Infinite-Valley/actions/runs/46582742016/job/142421082110)记录163源/199运行/18配准/2页/48分片与浏览器局部交互成功，本次仅复核源码和归档，不重新构建或运行浏览器，不把图集加载当全部状态实际展示或用户正式验收。
+
+### 本轮直接核验与证据边界
+
+- 135次清单路径/元数据核对（122唯一文件，0异常）：5母版路径及长度；34候选文件；13派生对象源文件及30层的Git blob SHA；23 V4的Git blob SHA；四atlas的实际图片及V2分层/帽子路径。候选/母版SHA-256为原清单记录，本次未逐张解码或重算；Git blob SHA与SHA-256不可混用。
+- 四atlas均48帧，V2各8动画、农事各12动画；合计192帧引用、40动画，缺引用0，按各自meta.size核对越界0；仅元数据检查，不等于每张PNG像素与姿势/动画合格。
+- 实际读取批准HTML blob cf9b25f7fb7a5766c9d245cbdd2f6f5b7ccd3a0f及组件ZIP blob 810da7bfb3482b8050d2f703fc1b0d90bb28d6f3（1,415,543字节），独立解析ZIP末尾/中央目录及本地头，163条stored记录、163唯一ID、与HTML内嵌PNG逐字节一致且每条CRC32一致，0异常；另检查全部163 PNG签名及IHDR。未重跑archive.mjs或完整PNG像素解码。
+- 现有缺证/待实施：两组主视觉历史原始参考未完整归档、V2原始制作包、早期V3/V4完整母版、隐藏面配准/冬季无叶枝条及桥栏、全状态地形/道路/水体/人物动作等；A07–A14尚无完整正式资产集，逐需求缺口由B03-02确认。不得将历史候选、新素材、图集加载或原稿确认等同正式视觉/技术/集成验收。
+
+**B03-01结论：DONE（库存与来源/运行引用核查）**。本项不生产或修改资产，不替代B03-02需求分解、B03-05逐资产确认台账或B03-09完整性验收；不改变D09、ART01–05及G3门禁。历史批准原范围保留，下列原有大类与历史记录仅作上下文。
 
 2026-11-27。区分原稿视觉确认、裁切候选、实际引擎验收；不把原稿或自动技术检查认作生产完成。按用户批准的自主生成路线，LPC仅供流程研究，不引入其图片。32px地表、48×64px人物及原有两组视觉方向不变。
 

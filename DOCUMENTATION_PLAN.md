@@ -71,7 +71,7 @@ D01–21、D24–28合计26份正式设计基线，D22–23不计入本轮治理
 | `DOCUMENTATION_PLAN.md`（本文件） | 治理/全阶段 | D01/D15/D19/D17 | 文档职责、权威、依赖、适用阶段、存续状态的唯一索引 | 现行索引 |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | B01/全阶段 | 固定Git/CI证据、D17、治理台账 | 当前开发状态及缺口的证据汇总；不改需求或阶段依赖 | 现行汇总 |
 | [docs/DOCUMENTATION_UPGRADE_PLAN.md](docs/DOCUMENTATION_UPGRADE_PLAN.md) | B01–B05 | D15/D17/项目状态 | 46项文档治理任务、范围、验收及执行记录的唯一台账 | 现行台账 |
-| [docs/art/ASSET_CATALOG.md](docs/art/ASSET_CATALOG.md) | G1–G6/B03 | D03/D09/资产文件与清单 | 实际资产库存、版本、位置、来源；现存批准记录须保留，后续独立验收台账承接 | 现存待同步 |
+| [docs/art/ASSET_CATALOG.md](docs/art/ASSET_CATALOG.md) | G1–G6/B03 | D03/D09/资产文件与清单 | 实际资产库存、版本、位置、来源；B03-01已盘点，历史批准记录保留，后续独立验收台账承接 | B03-01 DONE |
 | [docs/art/ASSET_SELECTION.md](docs/art/ASSET_SELECTION.md) | G1–G3/B03 | D03/D09/D18/D21 | 历史素材选型、候选来源及筛选理由；不覆盖自主生成路线及当前规格 | 历史研究/待修 |
 | [docs/art/ASSET_TOOLCHAIN.md](docs/art/ASSET_TOOLCHAIN.md) | G1–G5/B03 | D03/D09/D15 | 工具链、成本约束、试产与环境可用性证据；不得推定历史工具能力仍有效 | 现存待同步 |
 | [docs/art/CHARACTER_SAMPLE_V2.md](docs/art/CHARACTER_SAMPLE_V2.md) | G3/B03 | D03/D09/ADR013 | V2男女样本技术规格、校验、用户确认及剩余引擎工作 | 样本证据 |
